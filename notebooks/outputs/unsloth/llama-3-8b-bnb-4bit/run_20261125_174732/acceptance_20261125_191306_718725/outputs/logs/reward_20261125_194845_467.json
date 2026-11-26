@@ -1,0 +1,30 @@
+{
+  "candidate_index": 467,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 467,
+  "prompt": "I need a reward function. The task is to fly the quadcopter to a 3D target, and the state available is `self._robot.data.root_pos_w` (global position), `self._robot.data.root_ang_vel_b` (base-frame angular velocity), `self.step_dt` (simulation time step), `self._desired_pos_w` (target position). Write the code.\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    ang_vel_reward_scale = -0.05\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    ang_vel = torch.sum(torch.square(self._robot.data.root_ang_vel_b), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height = self._robot.data.root_pos_w[:, 2]\n    rewards = {'ang_vel': ang_vel * ang_vel_reward_scale * self.step_dt, 'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    ang_vel_reward_scale = -0.05\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    ang_vel = torch.sum(torch.square(self._robot.data.root_ang_vel_b), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height = self._robot.data.root_pos_w[:, 2]\n    rewards = {'ang_vel': ang_vel * ang_vel_reward_scale * self.step_dt, 'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 5 novel component(s): {'distance_to_goal', 'ang_vel', 'height', 'distance_to_goal_mapped', 'height_reward_scale'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": -0.009294338524341583,
+      "max": 4.893168807029724e-06,
+      "mean": -0.003289090469479561,
+      "std": 0.0024035628885030746
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}

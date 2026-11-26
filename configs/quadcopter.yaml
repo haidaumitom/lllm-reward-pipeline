@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────
+#  Quadcopter hover / navigation domain
+#  RTX Ada4000 12GB VRAM  →  Qwen2.5-Coder-7B-Instruct Q4_K_M
+# ─────────────────────────────────────────────────────────────
+
+model:
+  temperature: 0.8
+  top_p: 0.95
+  max_tokens: 2048
+  n_ctx: 8192
+  n_gpu_layers: -1                             # fits Qwen2.5-7B Q4_K_M in 12GB
+  gpu_memory_utilization: 0.85                 # raised for RTX 5080 16GB headroom
+  max_model_len: 8192
+  enforce_eager: false                         # enable CUDA graphs for faster inference
+
+pipeline:
+  num_candidates: 5
+  task_name: quadcopter
+  save_all_raw: false
+  random_seed: 42
+  feedback: false
+  prompt_style: detailed          # detailed (per-domain prompt) or experimental (prompts/experimental.py)
+
+runtime_test:
+  batch_size: 16
+  max_episode_len: 500
+
+domain:
+  name: "quadcopter"                           # must match prompts/quadcopter.py
+  task_description: |
+    Quadcopter hover and navigation task using IsaacLab DirectRLEnv.
+    The robot must fly to a 3D target position while minimising
+    oscillations and maintaining stable flight.
+    Available state: root_lin_vel_b, root_ang_vel_b,
+                     root_pos_w, projected_gravity_b, _desired_pos_w
+  step_dt: 0.02
+  cfg_scales:
+    lin_vel_reward_scale:          -0.05
+    ang_vel_reward_scale:          -0.05
+    distance_to_goal_reward_scale:  1.50
+  tensor_shapes:
+    "_robot.data.root_lin_vel_b":      [16, 3]
+    "_robot.data.root_ang_vel_b":      [16, 3]
+    "_robot.data.root_pos_w":          [16, 3]
+    "_robot.data.projected_gravity_b": [16, 3]
+    "_desired_pos_w":                  [16, 3]

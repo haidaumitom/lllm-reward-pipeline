@@ -1,0 +1,30 @@
+{
+  "candidate_index": 572,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 572,
+  "prompt": "Design a reward function for a quadcopter hover-and-navigation in IsaacLab.\n\nObjective: Move to a 3D target position and stay there without oscillating, while keeping the reward bounded and well-scaled\n\nAvailable state:\n- `self._robot.data.root_pos_w` : global position\n- `self.step_dt` : simulation time step\n- `self._desired_pos_w` : target position\n- `self._robot.data.root_ang_vel_b` : base-frame angular velocity\n\nWrite the `from_scratch` variant of the reward function.\n\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.\n\nReturn ONLY the raw Python code, with no explanations or markdown.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt_reward_scale = -0.05\n    angular_velocity_reward_scale = -0.01\n    \n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.root_ang_vel_b[:, :2]), dim=1)\n    angular_velocity = torch.sum(torch.square(self._robot.data.root_ang_vel_b[:, :]), dim=1)\n    \n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward = height * height_reward_scale * self.step_dt\n    tilt_reward = tilt * tilt_reward_scale * self.step_dt\n    angular_velocity_reward = angular_velocity * angular_velocity_reward_scale * self.step_dt\n    \n    rewards = {'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_reward, 'tilt': tilt_reward, 'angular_velocity': angular_velocity_reward}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt_reward_scale = -0.05\n    angular_velocity_reward_scale = -0.01\n    \n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.root_ang_vel_b[:, :2]), dim=1)\n    angular_velocity = torch.sum(torch.square(self._robot.data.root_ang_vel_b[:, :]), dim=1)\n    \n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward = height * height_reward_scale * self.step_dt\n    tilt_reward = tilt * tilt_reward_scale * self.step_dt\n    angular_velocity_reward = angular_velocity * angular_velocity_reward_scale * self.step_dt\n    \n    rewards = {'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_reward, 'tilt': tilt_reward, 'angular_velocity': angular_velocity_reward}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 11 novel component(s): {'tilt_reward', 'distance_to_goal', 'distance_to_goal_mapped', 'height', 'tilt_reward_scale', 'angular_velocity', 'angular_velocity_reward_scale', 'angular_velocity_reward', 'tilt', 'height_reward_scale', 'height_reward'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": -0.010380623862147331,
+      "max": -0.00010341353481635451,
+      "mean": -0.00300197908654809,
+      "std": 0.0027948084753006697
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}

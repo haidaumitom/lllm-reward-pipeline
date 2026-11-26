@@ -1,0 +1,25 @@
+{
+  "candidate_index": 339,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 339,
+  "prompt": "Write a reward for a drone that guide the quadcopter to a target point in 3D space without rolling too much. You can read these from the env:\n`self._robot.data.root_lin_vel_b`, `self._robot.data.root_ang_vel_b`, `self.step_dt`, `self._robot.data.root_pos_w`, `self._robot.data.projected_gravity_b`, `self._desired_pos_w`\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    lin_vel_reward_scale = -0.05\n    ang_vel_reward_scale = -0.01\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    lin_vel = torch.sum(torch.square(self._robot.data.root_lin_vel_b), dim=1)\n    ang_vel = torch.sum(torch.square(self._robot.data.root_ang_vel_b), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2]\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward = height * height_reward_scale * self.step_dt\n    return {'lin_vel': lin_vel * lin_vel_reward_scale * self.step_dt, 'ang_vel': ang_vel * ang_vel_reward_scale * self.step_dt, 'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_reward}",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    lin_vel_reward_scale = -0.05\n    ang_vel_reward_scale = -0.01\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    lin_vel = torch.sum(torch.square(self._robot.data.root_lin_vel_b), dim=1)\n    ang_vel = torch.sum(torch.square(self._robot.data.root_ang_vel_b), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2]\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward = height * height_reward_scale * self.step_dt\n    return {'lin_vel': lin_vel * lin_vel_reward_scale * self.step_dt, 'ang_vel': ang_vel * ang_vel_reward_scale * self.step_dt, 'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_reward}",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 7 novel component(s): {'distance_to_goal', 'ang_vel', 'distance_to_goal_mapped', 'height', 'lin_vel', 'height_reward_scale', 'height_reward'}"
+  },
+  "runtime_test": {
+    "ok": false,
+    "message": "Output is not a torch.Tensor (got <class 'dict'>)",
+    "metrics": {}
+  },
+  "status": "rejected",
+  "reason": "runtime_test_failed",
+  "stage": "runtime_tester"
+}

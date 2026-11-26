@@ -1,0 +1,30 @@
+{
+  "candidate_index": 791,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 791,
+  "prompt": "Reach a 3D target position without moving too fast, while keeping the reward easy to tune and bounded. That's the task. You have `self._robot.data.root_pos_w` (global position), `self._robot.data.root_lin_vel_b` (base-frame linear velocity), `self._desired_pos_w` (target position), `self.step_dt` (simulation time step) to work with. Give me the reward function.\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    lin_vel_reward_scale = -0.05\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    lin_vel = torch.sum(torch.square(self._robot.data.root_lin_vel_b), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_mapped = 1 - torch.tanh(height / 0.1)\n    rewards = {'lin_vel': lin_vel * lin_vel_reward_scale * self.step_dt, 'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_mapped * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    lin_vel_reward_scale = -0.05\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    lin_vel = torch.sum(torch.square(self._robot.data.root_lin_vel_b), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_mapped = 1 - torch.tanh(height / 0.1)\n    rewards = {'lin_vel': lin_vel * lin_vel_reward_scale * self.step_dt, 'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_mapped * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 6 novel component(s): {'distance_to_goal', 'distance_to_goal_mapped', 'height', 'height_mapped', 'lin_vel', 'height_reward_scale'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": -0.010736308991909027,
+      "max": -0.0018369185272604227,
+      "mean": -0.005558372940868139,
+      "std": 0.002776508219540119
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}

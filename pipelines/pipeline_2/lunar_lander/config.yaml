@@ -1,0 +1,70 @@
+# Pipeline 2: Lunar Lander reward DPO loop configuration.
+env_id: LunarLander-v3
+task: lunar_lander
+
+# Base model (unsloth 4-bit quant of Qwen2.5-Coder-7B-Instruct).
+base_model: unsloth/Qwen2.5-Coder-7B-bnb-4bit
+# HF repo to push the continually-refined DPO LoRA adapter to.
+hf_repo: avishkararjan/qwen2.5-coder-7b-lunar-lander-dpo-v2
+# Publishing is opt-in and versioned: when true, each iteration pushes a
+# distinct revision (hf_revision or "iteration-<run dir>") so previously
+# published adapters are never silently replaced.
+push_to_hub: false
+hf_revision: null
+
+# vLLM inference.
+vllm:
+  temperature: 0.8          # must stay > 0.7
+  top_p: 0.95
+  top_k: 40
+  max_tokens: 1024
+  max_model_len: 8192
+  # 0.7 not 0.8+: the main process keeps ~1.5 GiB unsloth/CUDA-graph context
+  # (needed for DPO's fast patches), so a greedy vLLM reservation OOMs during
+  # warmup and per-step bnb dequant allocations.
+  gpu_memory_utilization: 0.7
+  enforce_eager: false
+
+# Prompt / reward generation.
+prompts:
+  num_prompts: 1000
+  seed: 42
+
+# Simulation (success-rate estimation).
+# Each reward is scored as a critic of a fixed heuristic rollout:
+# success_rate = P(cum_reward(success) > cum_reward(fail))  (AUC in [0,1], ~0.5 = useless).
+simulation:
+  heuristic_episodes: 60   # heuristic rollouts per seed, shared across all rewards
+  seeds: [42, 7, 2024, 2025]  # episodes pooled across seeds -> one shared set (240 eps),
+                              # reducing single-draw AUC estimate noise that makes the
+                              # top-quantile ranking pick lucky rewards instead of good ones.
+  headless: true           # false shows the pygame window
+  workers: 8               # parallel reward workers (CPU)
+
+# DPO dataset + training.
+dpo:
+  choose_quantile: 0.2    # top fraction of rewards per iteration are 'chosen' (bar climbs with the model)
+  pair_margin: 0.15       # only pair chosen/rejected when sr gap >= this (crisper preference signal)
+  reject_band: 0.3        # width of the mid-tier band below each chosen (see mid_negatives)
+  pairs_per_chosen: 3
+  mid_negatives: 2        # negatives from the mid-tier band [chosen-0.3, chosen-0.15]:
+                          #   teaches "better shaping" (fine gradient)
+  worst_negatives: 1      # negatives from the worst tier (clearest contrast):
+                          #   teaches "don't emit garbage" (loud gradient that lifts the median)
+  max_steps: 200
+  eval_steps: 10
+  save_steps: 10
+  max_seq_length: 2048
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  beta: 0.1
+  learning_rate: 5e-6
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  warmup_ratio: 0.1
+
+# Loop.
+iterations: 5
+
+# Parent directory for new timestamped Pipeline 2 runs.
+output_root: ./pipelines/pipeline_2/lunar_lander/outputs

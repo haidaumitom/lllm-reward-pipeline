@@ -1,0 +1,25 @@
+{
+  "candidate_index": 418,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 418,
+  "prompt": "My drone needs to guide the quadcopter to a target point in 3D space, with a reward that stays bounded. The environment gives me these observations to build a reward from: `self._robot.data.root_pos_w`, `self._desired_pos_w`, `self.step_dt`.\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.05\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    return {'distance_to_goal': (1 - torch.tanh(distance_to_goal / 0.8)) * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt}",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.05\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    return {'distance_to_goal': (1 - torch.tanh(distance_to_goal / 0.8)) * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt}",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 3 novel component(s): {'distance_to_goal', 'height_reward_scale', 'height'}"
+  },
+  "runtime_test": {
+    "ok": false,
+    "message": "Output is not a torch.Tensor (got <class 'dict'>)",
+    "metrics": {}
+  },
+  "status": "rejected",
+  "reason": "runtime_test_failed",
+  "stage": "runtime_tester"
+}

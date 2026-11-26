@@ -1,0 +1,25 @@
+{
+  "candidate_index": 331,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 331,
+  "prompt": "Hover and navigate to a 3D target position. That's the task. You have `self._desired_pos_w`, `self._robot.data.root_pos_w`, `self.step_dt` to work with. Give me the reward function.\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward_scale = -0.05\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    distance_to_goal_mapped = torch.sum(distance_to_goal_mapped * height_reward_scale * height * self.step_dt, dim=0)\n    return {'distance_to_goal': distance_to_goal_mapped}",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward_scale = -0.05\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    distance_to_goal_mapped = torch.sum(distance_to_goal_mapped * height_reward_scale * height * self.step_dt, dim=0)\n    return {'distance_to_goal': distance_to_goal_mapped}",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 4 novel component(s): {'distance_to_goal', 'distance_to_goal_mapped', 'height_reward_scale', 'height'}"
+  },
+  "runtime_test": {
+    "ok": false,
+    "message": "Output is not a torch.Tensor (got <class 'dict'>)",
+    "metrics": {}
+  },
+  "status": "rejected",
+  "reason": "runtime_test_failed",
+  "stage": "runtime_tester"
+}

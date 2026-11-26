@@ -1,0 +1,76 @@
+# Pipeline 2: Quadcopter (Isaac Lab PPO-evaluated) reward DPO loop configuration.
+
+task: quadcopter_isaac
+
+# Isaac Lab repo + evaluation setup. Zero changes are made inside that repo:
+# we only invoke its existing multi-reward training script and read the
+# success_rates.json files it writes.
+isaac_repo: /home/avishkar_admin/Desktop/projects/llm_reward_isaaclab
+train_script: scripts/reinforcement_learning/skrl/train_quadcopter_multi_reward.py
+task: Isaac-Quadcopter-Direct-v0
+num_envs: 4096            # vectorized envs for the PPO evaluation
+max_iterations: 5         # RL iterations per candidate batch (keep small)
+batch_size: 20            # candidates per Isaac run (matches the repo's workflow)
+batch_timeout_s: 3600     # hard cap per Isaac batch
+
+# Where the backend stores reward_specs.json / per-batch success rates.
+# A timestamped run directory is created inside this root automatically.
+scratch_dir: ./pipelines/pipeline_2/quadcopter/outputs/scratch
+
+# Base model (unsloth 4-bit quant of Qwen2.5-Coder-7B-Instruct).
+base_model: unsloth/Qwen2.5-Coder-7B-bnb-4bit
+# HF repo to push the continually-refined DPO LoRA adapter to.
+hf_repo: avishkararjan/qwen2.5-coder-7b-quadcopter-isaac-dpo-v1
+# Publishing is opt-in and versioned: when true, each iteration pushes a
+# distinct revision so previously published adapters are never replaced.
+push_to_hub: false
+hf_revision: null
+
+# vLLM inference.
+vllm:
+  temperature: 0.8
+  top_p: 0.95
+  top_k: 40
+  max_tokens: 1024
+  max_model_len: 8192
+  gpu_memory_utilization: 0.7
+  enforce_eager: false
+
+# Prompt / reward generation. NOTE: each valid candidate costs a full Isaac
+# PPO batch slot, so the default prompt count is tiny compared to the other
+# environments.
+prompts:
+  num_prompts: 20
+  seed: 42
+
+# "simulation" keys used by the generic pipeline for defaults only; the real
+# evaluation is PPO training inside Isaac (see isaac settings above).
+simulation:
+  workers: 1
+  headless: true
+
+# DPO dataset + training.
+dpo:
+  choose_quantile: 0.2
+  pair_margin: 0.02       # success-rate gaps are small (0..1, many near 0)
+  reject_band: 0.05
+  pairs_per_chosen: 3
+  mid_negatives: 2
+  worst_negatives: 1
+  max_steps: 200
+  eval_steps: 10
+  save_steps: 10
+  max_seq_length: 2048
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  beta: 0.1
+  learning_rate: 5e-6
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  warmup_ratio: 0.1
+
+# Loop.
+iterations: 2
+
+# Parent directory for new timestamped quadcopter runs.
+output_root: ./pipelines/pipeline_2/quadcopter/outputs

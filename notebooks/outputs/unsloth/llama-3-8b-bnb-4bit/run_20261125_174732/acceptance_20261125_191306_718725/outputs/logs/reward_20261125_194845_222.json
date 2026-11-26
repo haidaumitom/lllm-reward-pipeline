@@ -1,0 +1,30 @@
+{
+  "candidate_index": 222,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 222,
+  "prompt": "Reach a 3D target position. That's the task. You have `self._desired_pos_w`, `self._robot.data.root_pos_w`, `self.step_dt` to work with. Give me the reward function.\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt_reward_scale = -0.05\n\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    tilt = torch.abs(self._robot.data.root_pos_w[:, 1] - self._desired_pos_w[:, 1])\n\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward = height * height_reward_scale * self.step_dt\n    tilt_reward = tilt * tilt_reward_scale * self.step_dt\n\n    rewards = {'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_reward, 'tilt': tilt_reward}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt_reward_scale = -0.05\n\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    tilt = torch.abs(self._robot.data.root_pos_w[:, 1] - self._desired_pos_w[:, 1])\n\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward = height * height_reward_scale * self.step_dt\n    tilt_reward = tilt * tilt_reward_scale * self.step_dt\n\n    rewards = {'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_reward, 'tilt': tilt_reward}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 8 novel component(s): {'tilt_reward', 'distance_to_goal', 'distance_to_goal_mapped', 'height', 'tilt_reward_scale', 'tilt', 'height_reward_scale', 'height_reward'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": -0.048518553376197815,
+      "max": 0.01671956107020378,
+      "mean": -0.013221445493400097,
+      "std": 0.018415294587612152
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}

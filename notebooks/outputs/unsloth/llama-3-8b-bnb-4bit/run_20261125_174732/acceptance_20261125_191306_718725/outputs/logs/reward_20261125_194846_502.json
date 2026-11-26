@@ -1,0 +1,30 @@
+{
+  "candidate_index": 502,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 502,
+  "prompt": "TASK:\nDesign a reward function for a quadcopter hover-and-navigation in DirectRLEnv.\n\nObjective:\nReach a 3D target position\n\nYou have access to:\n- `self._desired_pos_w`\n- `self._robot.data.root_pos_w`\n- `self.step_dt`\n\nProvide the full reward function for the `from_scratch` variant.\n\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.\n\nReturn ONLY the raw Python code, with no explanations or markdown.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    rewards = {'distance_to_goal': (1 - torch.tanh(distance_to_goal / 0.8)) * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    rewards = {'distance_to_goal': (1 - torch.tanh(distance_to_goal / 0.8)) * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 3 novel component(s): {'distance_to_goal', 'height_reward_scale', 'height'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": -0.04742469638586044,
+      "max": 0.026133310049772263,
+      "mean": -0.00607564439997077,
+      "std": 0.01963163912296295
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}

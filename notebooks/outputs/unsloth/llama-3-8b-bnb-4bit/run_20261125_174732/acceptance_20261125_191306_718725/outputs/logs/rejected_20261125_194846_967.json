@@ -1,0 +1,25 @@
+{
+  "candidate_index": 967,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 967,
+  "prompt": "Setting up RL for a quadcopter. It has to reach a 3D target position with minimal tilt. State I can access: `self._robot.data.root_pos_w` (global position), `self.step_dt` (simulation time step), `self._robot.data.projected_gravity_b` (gravity vector in the base frame), `self._desired_pos_w` (target position).\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.05\n    tilt_reward_scale = -0.02\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.projected_gravity_b[:, :2]), dim=1)\n    return {'distance_to_goal': (1 - torch.tanh(distance_to_goal / 0.8)) * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt, 'tilt': tilt * tilt_reward_scale * self.step_dt}",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.05\n    tilt_reward_scale = -0.02\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.projected_gravity_b[:, :2]), dim=1)\n    return {'distance_to_goal': (1 - torch.tanh(distance_to_goal / 0.8)) * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt, 'tilt': tilt * tilt_reward_scale * self.step_dt}",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 5 novel component(s): {'distance_to_goal', 'height', 'tilt_reward_scale', 'tilt', 'height_reward_scale'}"
+  },
+  "runtime_test": {
+    "ok": false,
+    "message": "Output is not a torch.Tensor (got <class 'dict'>)",
+    "metrics": {}
+  },
+  "status": "rejected",
+  "reason": "runtime_test_failed",
+  "stage": "runtime_tester"
+}

@@ -1,0 +1,25 @@
+{
+  "candidate_index": 551,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 551,
+  "prompt": "need a reward fn for a quadcopter. it should steer the quadcopter to a 3D target position without spinning too fast, with a reward that stays bounded. available:\n`self.step_dt` (simulation time step), `self._robot.data.root_pos_w` (global position), `self._desired_pos_w` (target position)\ngive me only the code, no explanation.\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt_reward_scale = -0.05\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.root_pos_w[:, :2] - self._desired_pos_w[:, :2]), dim=1)\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward = height * height_reward_scale * self.step_dt\n    tilt_reward = tilt * tilt_reward_scale * self.step_dt\n    return {'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_reward, 'tilt': tilt_reward}",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt_reward_scale = -0.05\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.root_pos_w[:, :2] - self._desired_pos_w[:, :2]), dim=1)\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_reward = height * height_reward_scale * self.step_dt\n    tilt_reward = tilt * tilt_reward_scale * self.step_dt\n    return {'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_reward, 'tilt': tilt_reward}",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 8 novel component(s): {'tilt_reward', 'distance_to_goal', 'distance_to_goal_mapped', 'height', 'tilt_reward_scale', 'tilt', 'height_reward_scale', 'height_reward'}"
+  },
+  "runtime_test": {
+    "ok": false,
+    "message": "Output is not a torch.Tensor (got <class 'dict'>)",
+    "metrics": {}
+  },
+  "status": "rejected",
+  "reason": "runtime_test_failed",
+  "stage": "runtime_tester"
+}

@@ -1,0 +1,30 @@
+{
+  "candidate_index": 510,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 510,
+  "prompt": "can you make a reward function so my drone move to a 3D target position and stay there keeping linear speed moderate, with a reward that stays bounded? I've got:\n`self._robot.data.root_pos_w`, `self._desired_pos_w`, `self.step_dt`, `self._robot.data.root_ang_vel_b`\ngive me only the code, no explanation.\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    ang_vel_reward_scale = -0.01\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.05\n    tilt_reward_scale = -0.01\n    ang_vel = torch.sum(torch.square(self._robot.data.root_ang_vel_b), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.root_ang_vel_b[:, :2]), dim=1)\n    rewards = {\n        \"ang_vel\": ang_vel * ang_vel_reward_scale * self.step_dt,\n        \"distance_to_goal\": (1 - torch.tanh(distance_to_goal / 0.8)) * distance_to_goal_reward_scale * self.step_dt,\n        \"height\": height * height_reward_scale * self.step_dt,\n        \"tilt\": tilt * tilt_reward_scale * self.step_dt,\n    }\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    ang_vel_reward_scale = -0.01\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.05\n    tilt_reward_scale = -0.01\n    ang_vel = torch.sum(torch.square(self._robot.data.root_ang_vel_b), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.root_ang_vel_b[:, :2]), dim=1)\n    rewards = {\n        \"ang_vel\": ang_vel * ang_vel_reward_scale * self.step_dt,\n        \"distance_to_goal\": (1 - torch.tanh(distance_to_goal / 0.8)) * distance_to_goal_reward_scale * self.step_dt,\n        \"height\": height * height_reward_scale * self.step_dt,\n        \"tilt\": tilt * tilt_reward_scale * self.step_dt,\n    }\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 6 novel component(s): {'distance_to_goal', 'ang_vel', 'height', 'tilt_reward_scale', 'tilt', 'height_reward_scale'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": -0.004103943705558777,
+      "max": 0.0002964609593618661,
+      "mean": -0.0012087892973795533,
+      "std": 0.0010739369317889214
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}

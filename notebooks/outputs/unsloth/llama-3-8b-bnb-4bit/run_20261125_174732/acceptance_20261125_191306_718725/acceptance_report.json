@@ -1,0 +1,106 @@
+{
+  "tag": "llama-3-8b-sft-2026-11-25",
+  "records": 1000,
+  "accepted": 964,
+  "acceptance_rate": 0.964,
+  "classes": {
+    "accepted": 964,
+    "wrong_output_type": 32,
+    "dim_out_of_range": 3,
+    "other_runtime": 1
+  },
+  "reasons": {
+    "passed_all_checks": 964,
+    "runtime_test_failed": 36
+  },
+  "top_messages": {
+    "wrong_output_type": {
+      "Output is not a torch.Tensor (got <class 'dict'>)": 32
+    },
+    "dim_out_of_range": {
+      "Runtime call failed: Dimension out of range (expected to be in range of [-1, 0], but got 1)": 3
+    },
+    "other_runtime": {
+      "Runtime call failed: name 'lin_vel' is not defined": 1
+    }
+  },
+  "prompt_join": {
+    "joined": 1000,
+    "by_structure": {
+      "formal": {
+        "total": 204,
+        "accepted": 201,
+        "rate": 0.9853
+      },
+      "informal": {
+        "total": 285,
+        "accepted": 270,
+        "rate": 0.9474
+      },
+      "semi": {
+        "total": 211,
+        "accepted": 208,
+        "rate": 0.9858
+      },
+      "unstructured": {
+        "total": 300,
+        "accepted": 285,
+        "rate": 0.95
+      }
+    },
+    "by_flag": {
+      "adversarial=no": {
+        "total": 805,
+        "accepted": 776,
+        "rate": 0.964
+      },
+      "adversarial=yes": {
+        "total": 195,
+        "accepted": 188,
+        "rate": 0.9641
+      },
+      "closing=no": {
+        "total": 655,
+        "accepted": 624,
+        "rate": 0.9527
+      },
+      "closing=yes": {
+        "total": 345,
+        "accepted": 340,
+        "rate": 0.9855
+      },
+      "format_line=no": {
+        "total": 631,
+        "accepted": 601,
+        "rate": 0.9525
+      },
+      "format_line=yes": {
+        "total": 369,
+        "accepted": 363,
+        "rate": 0.9837
+      }
+    },
+    "by_excluded_count": {
+      "excluded=0": {
+        "total": 122,
+        "accepted": 120,
+        "rate": 0.9836
+      },
+      "excluded=1": {
+        "total": 358,
+        "accepted": 349,
+        "rate": 0.9749
+      },
+      "excluded=2": {
+        "total": 392,
+        "accepted": 380,
+        "rate": 0.9694
+      },
+      "excluded=3": {
+        "total": 128,
+        "accepted": 115,
+        "rate": 0.8984
+      }
+    }
+  }
+}

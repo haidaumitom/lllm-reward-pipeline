@@ -1,0 +1,30 @@
+{
+  "candidate_index": 491,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 491,
+  "prompt": "Write a reward for a drone that guide the quadcopter to a target point in 3D space, while keeping the reward easy to tune and bounded. You can read these from the env:\n`self._robot.data.root_pos_w`, `self.step_dt`, `self._desired_pos_w`\n\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.05\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_error = torch.abs(height)\n    rewards = {'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_error * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.05\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_error = torch.abs(height)\n    rewards = {'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_error * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 5 novel component(s): {'distance_to_goal', 'height_error', 'height', 'distance_to_goal_mapped', 'height_reward_scale'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": -0.02371234819293022,
+      "max": -0.000551575212739408,
+      "mean": -0.007852783426642418,
+      "std": 0.006356780417263508
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}

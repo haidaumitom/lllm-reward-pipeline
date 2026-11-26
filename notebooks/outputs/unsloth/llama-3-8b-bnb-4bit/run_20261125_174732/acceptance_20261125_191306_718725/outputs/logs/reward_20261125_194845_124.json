@@ -1,0 +1,30 @@
+{
+  "candidate_index": 124,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 124,
+  "prompt": "Design a reward function for a quadcopter hover-and-navigation in DirectRLEnv.\n\nObjective: Guide the quadcopter to a target point in 3D space\n\nAvailable state:\n- `self._robot.data.root_pos_w` : global position\n- `self.step_dt` : simulation time step\n- `self._desired_pos_w` : target position\n\nWrite the `from_scratch` variant of the reward function.\n\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.\n\nReturn ONLY the raw Python code, with no explanations or markdown.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt_reward_scale = -0.02\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.root_ang_vel_b), dim=1)\n    rewards = {'distance_to_goal': distance_to_goal * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt, 'tilt': tilt * tilt_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt_reward_scale = -0.02\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    tilt = torch.sum(torch.square(self._robot.data.root_ang_vel_b), dim=1)\n    rewards = {'distance_to_goal': distance_to_goal * distance_to_goal_reward_scale * self.step_dt, 'height': height * height_reward_scale * self.step_dt, 'tilt': tilt * tilt_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 5 novel component(s): {'distance_to_goal', 'height', 'tilt_reward_scale', 'tilt', 'height_reward_scale'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": 1.3096879720687866,
+      "max": 7.2577033042907715,
+      "mean": 4.97786808013916,
+      "std": 1.884544014930725
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}

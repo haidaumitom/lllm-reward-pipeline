@@ -1,0 +1,30 @@
+{
+  "candidate_index": 968,
+  "temperature_used": 0.8,
+  "prompt_style": "detailed",
+  "prompt_index": 968,
+  "prompt": "Write a reward for a drone that hover and navigate to a 3D target position without moving too fast, and with minimal tilt, with a reward that stays bounded. You can read these from the env:\n`self._robot.data.root_lin_vel_b` (base-frame linear velocity), `self.step_dt` (simulation time step), `self._robot.data.projected_gravity_b` (gravity vector in the base frame), `self._robot.data.root_pos_w` (global position), `self._desired_pos_w` (target position)\nonly the python function please.\nThe reward function must be named `_get_rewards` with signature `def _get_rewards(self) -> torch.Tensor:`.",
+  "raw_output": "def _get_rewards(self) -> torch.Tensor:\n    lin_vel_reward_scale = -0.05\n    tilt_reward_scale = -0.01\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt = torch.sum(torch.square(self._robot.data.projected_gravity_b[:, :2]), dim=1)\n    lin_vel = torch.sum(torch.square(self._robot.data.root_lin_vel_b[:, :2]), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_diff = torch.abs(height)\n    rewards = {'lin_vel': lin_vel * lin_vel_reward_scale * self.step_dt, 'tilt': tilt * tilt_reward_scale * self.step_dt, 'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_diff * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "code": "def _get_rewards(self) -> torch.Tensor:\n    lin_vel_reward_scale = -0.05\n    tilt_reward_scale = -0.01\n    distance_to_goal_reward_scale = 15.0\n    height_reward_scale = -0.1\n    tilt = torch.sum(torch.square(self._robot.data.projected_gravity_b[:, :2]), dim=1)\n    lin_vel = torch.sum(torch.square(self._robot.data.root_lin_vel_b[:, :2]), dim=1)\n    distance_to_goal = torch.linalg.norm(self._desired_pos_w - self._robot.data.root_pos_w, dim=1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    distance_to_goal_mapped = 1 - torch.tanh(distance_to_goal / 0.8)\n    height_diff = torch.abs(height)\n    rewards = {'lin_vel': lin_vel * lin_vel_reward_scale * self.step_dt, 'tilt': tilt * tilt_reward_scale * self.step_dt, 'distance_to_goal': distance_to_goal_mapped * distance_to_goal_reward_scale * self.step_dt, 'height': height_diff * height_reward_scale * self.step_dt}\n    return torch.sum(torch.stack(list(rewards.values())), dim=0)",
+  "static_validation": {
+    "ok": true,
+    "message": "OK"
+  },
+  "diversity_check": {
+    "ok": true,
+    "message": "Diverse \u2014 8 novel component(s): {'distance_to_goal', 'distance_to_goal_mapped', 'height', 'lin_vel', 'height_diff', 'tilt_reward_scale', 'tilt', 'height_reward_scale'}"
+  },
+  "runtime_test": {
+    "ok": true,
+    "message": "Passed runtime smoke test",
+    "metrics": {
+      "min": -0.04934168606996536,
+      "max": -0.002098667435348034,
+      "mean": -0.018669042736291885,
+      "std": 0.012973688542842865
+    }
+  },
+  "status": "accepted",
+  "reason": "passed_all_checks",
+  "stage": "done"
+}
