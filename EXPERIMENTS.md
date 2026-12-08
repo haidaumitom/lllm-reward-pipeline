@@ -22,9 +22,9 @@ These runs use the fixed prompt list in [data/test_prompts.py](data/test_prompts
 | --- | --- | ---: | ---: | ---: |
 | Llama 3 8B | Local SFT | 964 | 36 | 96.4% |
 | Qwen3 4B Instruct 2507 | Local SFT | 949 | 51 | 94.9% |
-| Gemma 2 9B Instruct | Local SFT | 991 | 9 | 99.1% |
-| Mistral 7B Instruct v0.3 | Local SFT | 987 | 13 | 98.7% |
-| Olmo 3 7B Instruct | Local SFT | 794 | 206 | 79.4% |
+| [Gemma 2 9B Instruct](benchmarks/gemma-2-9b-it/acceptance.json) | Local SFT | 991 | 9 | 99.1% |
+| [Mistral 7B Instruct v0.3](benchmarks/mistral-7b-instruct-v0.3/acceptance.json) | Local SFT | 987 | 13 | 98.7% |
+| [Olmo 3 7B Instruct](benchmarks/olmo-3-7b-instruct/acceptance.json) | Local SFT | 794 | 206 | 79.4% |
 | GPT-6.2 Sol | OpenAI API | 962 | 38 | 96.2% |
 | GPT-6 Astra | OpenAI API | 487 | 13 | 97.4% |
 

@@ -1,0 +1,146 @@
+{
+  "tag": "olmo-3-7b-instruct-sft",
+  "records": 1000,
+  "accepted": 794,
+  "acceptance_rate": 0.794,
+  "classes": {
+    "accepted": 794,
+    "other_runtime": 60,
+    "stack_shape_mismatch": 49,
+    "prose_or_unparseable": 42,
+    "missing_attribute": 23,
+    "dim_out_of_range": 16,
+    "too_similar": 13,
+    "wrong_output_shape": 1,
+    "truncated_or_no_function": 1,
+    "entry_point_missing": 1
+  },
+  "reasons": {
+    "passed_all_checks": 794,
+    "runtime_test_failed": 150,
+    "static_validation_failed": 43,
+    "too_similar_to_reference": 13
+  },
+  "top_messages": {
+    "dim_out_of_range": {
+      "Runtime call failed: Dimension out of range (expected to be in range of [-1, 0], but got 1)": 16
+    },
+    "other_runtime": {
+      "Runtime call failed: name 'distance_reward_scale' is not defined": 17,
+      "Runtime call failed: cannot access local variable 'rewards' where it is not associated with a value": 5,
+      "Runtime call failed: name 'distance_to_goal' is not defined": 5
+    },
+    "stack_shape_mismatch": {
+      "Runtime call failed: stack expects each tensor to be equal size, but got [16] at entry 0 and [] at entry 3": 13,
+      "Runtime call failed: stack expects each tensor to be equal size, but got [16] at entry 0 and [] at entry 2": 7,
+      "Runtime call failed: stack expects each tensor to be equal size, but got [16] at entry 0 and [16, 3] at entry ": 7
+    },
+    "missing_attribute": {
+      "Runtime call failed: '_Data' object has no attribute 'root_lin_vel_w'": 5,
+      "Runtime call failed: '_Data' object has no attribute 'root_vel_b'": 4,
+      "Runtime call failed: 'dict_values' object has no attribute 'sum'": 2
+    },
+    "prose_or_unparseable": {
+      "SyntaxError: invalid syntax (<unknown>, line 7)": 10,
+      "SyntaxError: invalid syntax (<unknown>, line 6)": 8,
+      "SyntaxError: invalid syntax (<unknown>, line 9)": 7
+    },
+    "wrong_output_shape": {
+      "Wrong output shape: (), expected (16,)": 1
+    },
+    "truncated_or_no_function": {
+      "No function definition found \u2014 code may be truncated": 1
+    },
+    "entry_point_missing": {
+      "Neither '_get_rewards' nor 'compute_reward' found after exec": 1
+    }
+  },
+  "prompt_join": {
+    "joined": 1000,
+    "by_structure": {
+      "formal": {
+        "total": 204,
+        "accepted": 161,
+        "rate": 0.7892
+      },
+      "informal": {
+        "total": 285,
+        "accepted": 234,
+        "rate": 0.8211
+      },
+      "semi": {
+        "total": 211,
+        "accepted": 173,
+        "rate": 0.8199
+      },
+      "unstructured": {
+        "total": 300,
+        "accepted": 226,
+        "rate": 0.7533
+      }
+    },
+    "by_flag": {
+      "adversarial=no": {
+        "total": 805,
+        "accepted": 639,
+        "rate": 0.7938
+      },
+      "adversarial=yes": {
+        "total": 195,
+        "accepted": 155,
+        "rate": 0.7949
+      },
+      "closing=no": {
+        "total": 655,
+        "accepted": 515,
+        "rate": 0.7863
+      },
+      "closing=yes": {
+        "total": 345,
+        "accepted": 279,
+        "rate": 0.8087
+      },
+      "format_line=no": {
+        "total": 631,
+        "accepted": 497,
+        "rate": 0.7876
+      },
+      "format_line=yes": {
+        "total": 369,
+        "accepted": 297,
+        "rate": 0.8049
+      }
+    },
+    "by_excluded_count": {
+      "excluded=0": {
+        "total": 122,
+        "accepted": 95,
+        "rate": 0.7787
+      },
+      "excluded=1": {
+        "total": 358,
+        "accepted": 296,
+        "rate": 0.8268
+      },
+      "excluded=2": {
+        "total": 392,
+        "accepted": 308,
+        "rate": 0.7857
+      },
+      "excluded=3": {
+        "total": 128,
+        "accepted": 95,
+        "rate": 0.7422
+      }
+    }
+  },
+  "model": "unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit",
+  "method": "supervised_fine_tuning",
+  "training_run": "run_20261207_212138",
+  "checkpoint": "checkpoint-30",
+  "training_steps": 30,
+  "benchmark_run": "acceptance_20261208_000509_302063",
+  "prompts_file": "data/test_prompts.py",
+  "repair_feedback": false,
+  "rejected": 206
+}

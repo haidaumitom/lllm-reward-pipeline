@@ -1,0 +1,118 @@
+{
+  "tag": "gemma-2-9b-it-sft",
+  "records": 1000,
+  "accepted": 991,
+  "acceptance_rate": 0.991,
+  "classes": {
+    "accepted": 991,
+    "other_runtime": 4,
+    "dim_out_of_range": 3,
+    "stack_shape_mismatch": 2
+  },
+  "reasons": {
+    "passed_all_checks": 991,
+    "runtime_test_failed": 9
+  },
+  "top_messages": {
+    "dim_out_of_range": {
+      "Runtime call failed: Dimension out of range (expected to be in range of [-1, 0], but got 1)": 3
+    },
+    "other_runtime": {
+      "Runtime call failed: expected Tensor as element 1 in argument 0, but got float": 2,
+      "Runtime call failed: The size of tensor a (2) must match the size of tensor b (16) at non-singleton dimension ": 1,
+      "Runtime call failed: name 'lin_vel' is not defined": 1
+    },
+    "stack_shape_mismatch": {
+      "Runtime call failed: stack expects each tensor to be equal size, but got [16] at entry 0 and [16, 3] at entry ": 1,
+      "Runtime call failed: stack expects each tensor to be equal size, but got [16] at entry 0 and [16, 2] at entry ": 1
+    }
+  },
+  "prompt_join": {
+    "joined": 1000,
+    "by_structure": {
+      "formal": {
+        "total": 204,
+        "accepted": 204,
+        "rate": 1.0
+      },
+      "informal": {
+        "total": 285,
+        "accepted": 280,
+        "rate": 0.9825
+      },
+      "semi": {
+        "total": 211,
+        "accepted": 209,
+        "rate": 0.9905
+      },
+      "unstructured": {
+        "total": 300,
+        "accepted": 298,
+        "rate": 0.9933
+      }
+    },
+    "by_flag": {
+      "adversarial=no": {
+        "total": 805,
+        "accepted": 796,
+        "rate": 0.9888
+      },
+      "adversarial=yes": {
+        "total": 195,
+        "accepted": 195,
+        "rate": 1.0
+      },
+      "closing=no": {
+        "total": 655,
+        "accepted": 646,
+        "rate": 0.9863
+      },
+      "closing=yes": {
+        "total": 345,
+        "accepted": 345,
+        "rate": 1.0
+      },
+      "format_line=no": {
+        "total": 631,
+        "accepted": 624,
+        "rate": 0.9889
+      },
+      "format_line=yes": {
+        "total": 369,
+        "accepted": 367,
+        "rate": 0.9946
+      }
+    },
+    "by_excluded_count": {
+      "excluded=0": {
+        "total": 122,
+        "accepted": 121,
+        "rate": 0.9918
+      },
+      "excluded=1": {
+        "total": 358,
+        "accepted": 356,
+        "rate": 0.9944
+      },
+      "excluded=2": {
+        "total": 392,
+        "accepted": 390,
+        "rate": 0.9949
+      },
+      "excluded=3": {
+        "total": 128,
+        "accepted": 124,
+        "rate": 0.9688
+      }
+    }
+  },
+  "model": "unsloth/gemma-2-9b-it-bnb-4bit",
+  "method": "supervised_fine_tuning",
+  "training_run": "run_20261207_130915",
+  "checkpoint": "checkpoint-30",
+  "training_steps": 30,
+  "benchmark_run": "acceptance_20261207_141018_314206",
+  "prompts_file": "data/test_prompts.py",
+  "repair_feedback": false,
+  "rejected": 9
+}
