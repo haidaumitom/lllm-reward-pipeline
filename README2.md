@@ -152,25 +152,17 @@ In a notebook cell, `import sys; print(sys.executable)` shows which Python the k
 ### Try a model or reopen a saved SFT checkpoint
 
 1. Open [`reward_acceptance_rate_sft.ipynb`](notebooks/reward_acceptance_rate_sft.ipynb) and run **Setup**, including the configuration cell. Jump to **Inference Test**.
-2. To reopen a prior run, set `outputs_dir` to the run folder before running the inference loader. The loader selects the highest-numbered `checkpoint-*`. The November 25 run included with this snapshot can be opened with `outputs_dir = str(PROJECT_ROOT / "notebooks/outputs/unsloth/llama-3-8b-bnb-4bit/run_20261125_174732")`.
+2. To reopen a prior run, set `outputs_dir` to the run folder before running the inference loader. The loader selects the highest-numbered `checkpoint-*` with saved adapter files. Select the matching model and chat template in **Setup**. The November 25 run included with this snapshot can be opened with `outputs_dir = str(PROJECT_ROOT / "notebooks/outputs/unsloth/llama-3-8b-bnb-4bit/run_20261125_174732")`.
 
 3. To load a different model directly, skip the `sorted(os.listdir(outputs_dir))` cell and replace the checkpoint-selection block before `from_pretrained(...)` with `model_to_load_name = "your-model-id-or-adapter-path"`. An adapter must have its matching base available. Keep the saved tokenizer when replaying a checkpoint.
-4. Run the prompt and decode cells. Edit the **second** `user_prompt` assignment because it overwrites the first. Hold the prompt and generation settings fixed when comparing two models. Restart the kernel between model loads to release GPU memory.
+4. To run the benchmark, use the cell containing `class NotebookClient`. To try one prompt by hand, set `RUN_MANUAL_TEST=True` in **Setup**, then edit the **second** `user_prompt` assignment and run the prompt and decode cells. Hold the prompt and generation settings fixed when comparing two models. Restart the kernel between model loads to release GPU memory.
 
 ### Train an SFT adapter with Run All
 
-1. In the **Setup** configuration cell, replace `model_name = models[-1]` with `model_name = models[2]`. In the current list, `models[2]` is `unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit`. Keep `model_chat_template = "qwen2.5"` for this model.
-2. To publish as in the Llama run, set `hf_repo_id` in the same cell to a new repository under your Hugging Face account, such as `haidaumitom/qwen2.5-coder-7b-quad-sft-7095`. For local-only **Run All**, replace the final upload cell with the code below instead.
-
-   ```python
-   adapter_dir = os.path.join(outputs_dir, "lora_adapter")
-   model.save_pretrained(adapter_dir)
-   tokenizer.save_pretrained(adapter_dir)
-   print(adapter_dir)
-   ```
-
-3. Restart the GPU kernel and press **Run All**. The notebook loads the dataset, trains the adapter and reloads the checkpoint from the new run for a sample generation. The default is 30 optimizer steps with validation every step. The last cell handles the export you chose.
-4. Look for the printed `outputs_dir`. The checkpoint is under `outputs/unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit/run_<timestamp>/checkpoint-30/` relative to the kernel’s working directory. The **Inference Test** section displays the generated sample. The notebook’s inference loader uses the new run directory set during training.
+1. The shared [SFT notebook](notebooks/reward_acceptance_rate_sft.ipynb) selects Olmo 3 7B Instruct and uses its native chat template. To use Qwen2.5-Coder 7B instead, select `unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit` and set `model_chat_template = "qwen-2.5"` in **Setup**. [Mistral](notebooks/reward_acceptance_rate_mistral_sft.ipynb) and [Gemma](notebooks/reward_acceptance_rate_gemma2_sft.ipynb) have separate notebooks.
+2. For a quick first benchmark, set `cfg.pipeline.num_candidates = 5` in the cell containing `class NotebookClient`. The shared notebook saves checkpoints locally by default. To publish an adapter to Hugging Face, set `PUSH_TO_HUB=True` and choose `hf_repo_id` under your own account.
+3. Restart the GPU kernel and press **Run All**. The shared notebook loads the data, trains the adapter for 30 optimizer steps, and uses the saved checkpoint for the benchmark.
+4. Look for `checkpoint-30` in the printed run folder and `Saved results to` under **Inference Test**. After checking the smoke test, set `cfg.pipeline.num_candidates = 1000` and rerun only the benchmark cell. [Saved experiment results](EXPERIMENTS.md)
 
 If your TRL version rejects the SFT trainer’s `tokenizer` argument, use `processing_class=tokenizer`. In that API, set `dataset_text_field="text"`, `max_length=MAX_SEQ_LENGTH`, and `packing=False` on `SFTConfig`.
 

@@ -1,3 +1,4 @@
+from reward_generator.io import timestamp
 from reward_generator.prompt_builder import build_messages
 from reward_generator.prompt_loader import load_prompts
 from validators.code_extractor import extract_code_block
@@ -5,7 +6,6 @@ from validators.ast_validator import static_validate
 from validators.diversity_checker import diversity_check
 from validators.runtime_tester import runtime_test
 from reward_generator.reward_store import RewardStore
-from utils.io import timestamp
 
 
 class RewardGenerationOrchestrator:
