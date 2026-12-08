@@ -1,0 +1,126 @@
+{
+  "tag": "qwen3-4b-sft-2026-11-29",
+  "records": 1000,
+  "accepted": 949,
+  "acceptance_rate": 0.949,
+  "classes": {
+    "accepted": 949,
+    "wrong_output_type": 16,
+    "other_runtime": 14,
+    "missing_attribute": 12,
+    "stack_shape_mismatch": 5,
+    "prose_or_unparseable": 3,
+    "too_similar": 1
+  },
+  "reasons": {
+    "passed_all_checks": 949,
+    "runtime_test_failed": 47,
+    "static_validation_failed": 3,
+    "too_similar_to_reference": 1
+  },
+  "top_messages": {
+    "wrong_output_type": {
+      "Output is not a torch.Tensor (got <class 'dict'>)": 10,
+      "Output is not a torch.Tensor (got <class 'NoneType'>)": 6
+    },
+    "missing_attribute": {
+      "Runtime call failed: '_Data' object has no attribute 'root_ang_b'": 7,
+      "Runtime call failed: '_Data' object has no attribute 'projected_gravity_w'": 2,
+      "Runtime call failed: '_DummyEnv' object has no attribute 'step_scale'": 1
+    },
+    "other_runtime": {
+      "Runtime call failed: expected Tensor as element 0 in argument 0, but got dict": 4,
+      "Runtime call failed: expected Tensor as element 1 in argument 0, but got float": 1,
+      "Runtime call failed: mat1 and mat2 shapes cannot be multiplied (16x2 and 16x2)": 1
+    },
+    "stack_shape_mismatch": {
+      "Runtime call failed: stack expects each tensor to be equal size, but got [16] at entry 0 and [16, 3] at entry ": 2,
+      "Runtime call failed: stack expects each tensor to be equal size, but got [16, 3] at entry 0 and [16] at entry ": 1,
+      "Runtime call failed: stack expects each tensor to be equal size, but got [16] at entry 0 and [16, 1] at entry ": 1
+    },
+    "prose_or_unparseable": {
+      "SyntaxError: invalid syntax (<unknown>, line 27)": 1,
+      "SyntaxError: invalid syntax (<unknown>, line 24)": 1,
+      "SyntaxError: '(' was never closed (<unknown>, line 19)": 1
+    }
+  },
+  "prompt_join": {
+    "joined": 1000,
+    "by_structure": {
+      "formal": {
+        "total": 204,
+        "accepted": 198,
+        "rate": 0.9706
+      },
+      "informal": {
+        "total": 285,
+        "accepted": 269,
+        "rate": 0.9439
+      },
+      "semi": {
+        "total": 211,
+        "accepted": 202,
+        "rate": 0.9573
+      },
+      "unstructured": {
+        "total": 300,
+        "accepted": 280,
+        "rate": 0.9333
+      }
+    },
+    "by_flag": {
+      "adversarial=no": {
+        "total": 805,
+        "accepted": 767,
+        "rate": 0.9528
+      },
+      "adversarial=yes": {
+        "total": 195,
+        "accepted": 182,
+        "rate": 0.9333
+      },
+      "closing=no": {
+        "total": 655,
+        "accepted": 616,
+        "rate": 0.9405
+      },
+      "closing=yes": {
+        "total": 345,
+        "accepted": 333,
+        "rate": 0.9652
+      },
+      "format_line=no": {
+        "total": 631,
+        "accepted": 594,
+        "rate": 0.9414
+      },
+      "format_line=yes": {
+        "total": 369,
+        "accepted": 355,
+        "rate": 0.9621
+      }
+    },
+    "by_excluded_count": {
+      "excluded=0": {
+        "total": 122,
+        "accepted": 120,
+        "rate": 0.9836
+      },
+      "excluded=1": {
+        "total": 358,
+        "accepted": 353,
+        "rate": 0.986
+      },
+      "excluded=2": {
+        "total": 392,
+        "accepted": 370,
+        "rate": 0.9439
+      },
+      "excluded=3": {
+        "total": 128,
+        "accepted": 106,
+        "rate": 0.8281
+      }
+    }
+  }
+}

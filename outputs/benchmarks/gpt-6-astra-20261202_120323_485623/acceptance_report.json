@@ -1,0 +1,111 @@
+{
+  "tag": "gpt-6-astra",
+  "records": 500,
+  "accepted": 487,
+  "acceptance_rate": 0.974,
+  "classes": {
+    "accepted": 487,
+    "too_similar": 5,
+    "missing_attribute": 4,
+    "forbidden_import": 4
+  },
+  "reasons": {
+    "passed_all_checks": 487,
+    "too_similar_to_reference": 5,
+    "runtime_test_failed": 4,
+    "static_validation_failed": 4
+  },
+  "top_messages": {
+    "missing_attribute": {
+      "Runtime call failed: '_Data' object has no attribute 'root_quat_w'": 2,
+      "Runtime call failed: '_Data' object has no attribute 'root_ang_vel_w'": 1,
+      "Runtime call failed: '_Data' object has no attribute 'root_lin_vel_w'": 1
+    },
+    "forbidden_import": {
+      "Forbidden import: math": 4
+    }
+  },
+  "prompt_join": {
+    "joined": 500,
+    "by_structure": {
+      "formal": {
+        "total": 107,
+        "accepted": 107,
+        "rate": 1.0
+      },
+      "informal": {
+        "total": 144,
+        "accepted": 135,
+        "rate": 0.9375
+      },
+      "semi": {
+        "total": 100,
+        "accepted": 100,
+        "rate": 1.0
+      },
+      "unstructured": {
+        "total": 149,
+        "accepted": 145,
+        "rate": 0.9732
+      }
+    },
+    "by_flag": {
+      "adversarial=no": {
+        "total": 407,
+        "accepted": 398,
+        "rate": 0.9779
+      },
+      "adversarial=yes": {
+        "total": 93,
+        "accepted": 89,
+        "rate": 0.957
+      },
+      "closing=no": {
+        "total": 327,
+        "accepted": 314,
+        "rate": 0.9602
+      },
+      "closing=yes": {
+        "total": 173,
+        "accepted": 173,
+        "rate": 1.0
+      },
+      "format_line=no": {
+        "total": 318,
+        "accepted": 305,
+        "rate": 0.9591
+      },
+      "format_line=yes": {
+        "total": 182,
+        "accepted": 182,
+        "rate": 1.0
+      }
+    },
+    "by_excluded_count": {
+      "excluded=0": {
+        "total": 57,
+        "accepted": 56,
+        "rate": 0.9825
+      },
+      "excluded=1": {
+        "total": 182,
+        "accepted": 179,
+        "rate": 0.9835
+      },
+      "excluded=2": {
+        "total": 196,
+        "accepted": 194,
+        "rate": 0.9898
+      },
+      "excluded=3": {
+        "total": 65,
+        "accepted": 58,
+        "rate": 0.8923
+      }
+    }
+  },
+  "generation": {
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048
+  }
+}
