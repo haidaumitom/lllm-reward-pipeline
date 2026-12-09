@@ -1,0 +1,176 @@
+{
+  "tag": "mistral-7b-instruct-v0.3-dpo",
+  "records": 1000,
+  "accepted": 99,
+  "acceptance_rate": 0.099,
+  "classes": {
+    "prose_or_unparseable": 299,
+    "missing_attribute": 195,
+    "other_runtime": 169,
+    "entry_point_missing": 127,
+    "accepted": 99,
+    "wrong_output_shape": 39,
+    "exec_name_error": 25,
+    "too_similar": 12,
+    "wrong_function_name": 11,
+    "truncated_or_no_function": 7,
+    "forbidden_import": 7,
+    "nan_inf": 4,
+    "no_code_block": 2,
+    "dim_out_of_range": 2,
+    "wrong_output_type": 2
+  },
+  "reasons": {
+    "runtime_test_failed": 563,
+    "static_validation_failed": 324,
+    "passed_all_checks": 99,
+    "too_similar_to_reference": 12,
+    "no_code_block": 2
+  },
+  "top_messages": {
+    "prose_or_unparseable": {
+      "SyntaxError: invalid syntax (<unknown>, line 4)": 21,
+      "SyntaxError: unexpected character after line continuation character (<unknown>, line 4)": 15,
+      "SyntaxError: invalid syntax (<unknown>, line 5)": 11
+    },
+    "other_runtime": {
+      "Runtime call failed: The size of tensor a (16) must match the size of tensor b (3) at non-singleton dimension ": 25,
+      "Runtime call failed: only one element tensors can be converted to Python scalars": 16,
+      "Runtime call failed: The size of tensor a (3) must match the size of tensor b (16) at non-singleton dimension ": 9
+    },
+    "entry_point_missing": {
+      "Neither '_get_rewards' nor 'compute_reward' found after exec": 127
+    },
+    "missing_attribute": {
+      "Runtime call failed: '_Data' object has no attribute 'root_velocity'": 10,
+      "Runtime call failed: module 'torch' has no attribute 'constant'": 8,
+      "Runtime call failed: module 'torch' has no attribute 'from_nitro'": 8
+    },
+    "wrong_output_shape": {
+      "Wrong output shape: (1,), expected (16,)": 9,
+      "Wrong output shape: (), expected (16,)": 8,
+      "Wrong output shape: (16, 3), expected (16,)": 6
+    },
+    "exec_name_error": {
+      "exec failed: name 'self' is not defined": 5,
+      "exec failed: name 'desired_x' is not defined": 2,
+      "exec failed: name 'IsaacsGym' is not defined": 1
+    },
+    "truncated_or_no_function": {
+      "No function definition found \u2014 code may be truncated": 7
+    },
+    "wrong_function_name": {
+      "Neither '_get_rewards' nor 'compute_reward' function found. LLM used a different function name.": 11
+    },
+    "nan_inf": {
+      "NaN in reward output": 3,
+      "Inf in reward output": 1
+    },
+    "forbidden_import": {
+      "Forbidden import: numpy": 2,
+      "Forbidden ImportFrom: pybullet_envs.utils.common": 1,
+      "Forbidden ImportFrom: collections": 1
+    },
+    "dim_out_of_range": {
+      "Runtime call failed: Dimension out of range (expected to be in range of [-2, 1], but got -17)": 1,
+      "Runtime call failed: Dimension out of range (expected to be in range of [-1, 0], but got 1)": 1
+    },
+    "wrong_output_type": {
+      "Output is not a torch.Tensor (got <class 'NoneType'>)": 2
+    }
+  },
+  "prompt_join": {
+    "joined": 1000,
+    "by_structure": {
+      "formal": {
+        "total": 204,
+        "accepted": 22,
+        "rate": 0.1078
+      },
+      "informal": {
+        "total": 285,
+        "accepted": 28,
+        "rate": 0.0982
+      },
+      "semi": {
+        "total": 211,
+        "accepted": 23,
+        "rate": 0.109
+      },
+      "unstructured": {
+        "total": 300,
+        "accepted": 26,
+        "rate": 0.0867
+      }
+    },
+    "by_flag": {
+      "adversarial=no": {
+        "total": 805,
+        "accepted": 84,
+        "rate": 0.1043
+      },
+      "adversarial=yes": {
+        "total": 195,
+        "accepted": 15,
+        "rate": 0.0769
+      },
+      "closing=no": {
+        "total": 655,
+        "accepted": 67,
+        "rate": 0.1023
+      },
+      "closing=yes": {
+        "total": 345,
+        "accepted": 32,
+        "rate": 0.0928
+      },
+      "format_line=no": {
+        "total": 631,
+        "accepted": 56,
+        "rate": 0.0887
+      },
+      "format_line=yes": {
+        "total": 369,
+        "accepted": 43,
+        "rate": 0.1165
+      }
+    },
+    "by_excluded_count": {
+      "excluded=0": {
+        "total": 122,
+        "accepted": 14,
+        "rate": 0.1148
+      },
+      "excluded=1": {
+        "total": 358,
+        "accepted": 47,
+        "rate": 0.1313
+      },
+      "excluded=2": {
+        "total": 392,
+        "accepted": 34,
+        "rate": 0.0867
+      },
+      "excluded=3": {
+        "total": 128,
+        "accepted": 4,
+        "rate": 0.0312
+      }
+    }
+  },
+  "model": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+  "method": "direct_preference_optimization",
+  "training_run": "run_20261209_142007_308862",
+  "benchmark_run": "acceptance_20261209_173150_259083",
+  "prompts_file": "data/test_prompts.py",
+  "repair_feedback": false,
+  "rejected": 901,
+  "generation": {
+    "seed": 42,
+    "max_new_tokens": 512,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "eos_token_id": 2
+  },
+  "runtime_batch_size": 16
+}
