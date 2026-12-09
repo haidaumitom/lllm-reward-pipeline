@@ -135,6 +135,19 @@ Acceptance measures how often you get code that passes the checks. Use Step 6 to
 
 Both notebooks use **LoRA**, an adapter that changes a small set of weights while reusing the base language model. **SFT** (supervised fine-tuning) learns to imitate example answers. **DPO** (Direct Preference Optimization) learns to favor a preferred answer over a rejected one for the same prompt.
 
+### Find notebook outputs
+
+Open `notebooks/outputs/` in VS Code. The folders appear in API, SFT, and DPO order. Each group contains one folder per model.
+
+```text
+notebooks/outputs/
+  01_API/<model>/run_<timestamp>/
+  02_SFT/<model>/run_<timestamp>/
+  03_DPO/<model>/run_<timestamp>/
+```
+
+In an SFT or DPO run, look for checkpoints in `checkpoint-*/` and benchmark results in `acceptance_*/`. DPO exports the final adapter to `adapter/`. API benchmark files are saved directly in each API run folder. Within a benchmark, `outputs/logs/` holds the candidate JSONs and `outputs/rewards/` holds the generated Python.
+
 ### Select a notebook kernel
 
 Open the repo in VS Code with the Python and Jupyter extensions. Use **Select Kernel** to pick your Python environment. The notebook path setup works from the repo root or its `notebooks/` directory.
@@ -152,28 +165,39 @@ In a notebook cell, `import sys; print(sys.executable)` shows which Python the k
 ### Try a model or reopen a saved SFT checkpoint
 
 1. Open [`reward_acceptance_rate_sft.ipynb`](notebooks/reward_acceptance_rate_sft.ipynb) and run **Setup**, including the configuration cell. Jump to **Inference Test**.
-2. To reopen a prior run, set `outputs_dir` to the run folder before running the inference loader. The loader selects the highest-numbered `checkpoint-*` with saved adapter files. Select the matching model and chat template in **Setup**. The November 25 run included with this snapshot can be opened with `outputs_dir = str(PROJECT_ROOT / "notebooks/outputs/unsloth/llama-3-8b-bnb-4bit/run_20261125_174732")`.
+2. Set `MODEL_NAME` in **Setup** to the base model for the saved run. Set `outputs_dir` to the run folder before running the inference loader. The loader selects the highest-numbered `checkpoint-*` with saved adapter files. The November 25 run can be opened with `outputs_dir = str(PROJECT_ROOT / "notebooks/outputs/02_SFT/llama-3-8b-bnb-4bit/run_20261125_174732")`.
 
 3. To load a different model directly, skip the `sorted(os.listdir(outputs_dir))` cell and replace the checkpoint-selection block before `from_pretrained(...)` with `model_to_load_name = "your-model-id-or-adapter-path"`. An adapter must have its matching base available. Keep the saved tokenizer when replaying a checkpoint.
-4. To run the benchmark, use the cell containing `class NotebookClient`. To try one prompt by hand, set `RUN_MANUAL_TEST=True` in **Setup**, then edit the **second** `user_prompt` assignment and run the prompt and decode cells. Hold the prompt and generation settings fixed when comparing two models. Restart the kernel between model loads to release GPU memory.
+4. To run the benchmark, use the cell under **Benchmark**. To try one prompt by hand, set `RUN_MANUAL_TEST=True` in **Setup**, then edit the **second** `user_prompt` assignment and run the prompt and decode cells. Hold the prompt and generation settings fixed when comparing two models. Restart the kernel between model loads to release GPU memory.
 
 ### Train an SFT adapter with Run All
 
-1. The shared [SFT notebook](notebooks/reward_acceptance_rate_sft.ipynb) selects Olmo 3 7B Instruct and uses its native chat template. To use Qwen2.5-Coder 7B instead, select `unsloth/Qwen2.5-Coder-7B-Instruct-bnb-4bit` and set `model_chat_template = "qwen-2.5"` in **Setup**. [Mistral](notebooks/reward_acceptance_rate_mistral_sft.ipynb) and [Gemma](notebooks/reward_acceptance_rate_gemma2_sft.ipynb) have separate notebooks.
-2. For a quick first benchmark, set `cfg.pipeline.num_candidates = 5` in the cell containing `class NotebookClient`. The shared notebook saves checkpoints locally by default. To publish an adapter to Hugging Face, set `PUSH_TO_HUB=True` and choose `hf_repo_id` under your own account.
-3. Restart the GPU kernel and press **Run All**. The shared notebook loads the data, trains the adapter for 30 optimizer steps, and uses the saved checkpoint for the benchmark.
-4. Look for `checkpoint-30` in the printed run folder and `Saved results to` under **Inference Test**. After checking the smoke test, set `cfg.pipeline.num_candidates = 1000` and rerun only the benchmark cell. [Saved experiment results](EXPERIMENTS.md)
+1. In the [SFT notebook](notebooks/reward_acceptance_rate_sft.ipynb), set `MODEL_NAME` in **Setup**. The notebook selects the loader, chat template, and generation stops for the model.
+2. Restart the GPU kernel and press **Run All**. The notebook trains the adapter for 30 optimizer steps and benchmarks the saved checkpoint on 1,000 prompts. Find `checkpoint-30` in the printed run folder and `acceptance.json` in its benchmark folder.
+3. For a short benchmark, set `NUM_CANDIDATES = 5` in **Benchmark**. To optionally publish an SFT adapter to Hugging Face, set `PUSH_TO_HUB=True` and verify that `hf_repo_id` is the intended destination under your account.
 
 If your TRL version rejects the SFT trainer’s `tokenizer` argument, use `processing_class=tokenizer`. In that API, set `dataset_text_field="text"`, `max_length=MAX_SEQ_LENGTH`, and `packing=False` on `SFTConfig`.
 
 ### Train a DPO adapter
 
-1. Open [`reward_acceptance_rate_dpo.ipynb`](notebooks/reward_acceptance_rate_dpo.ipynb). In **Section 0**, choose `BASE_MODEL` and a unique `OUTPUT_DIR`, then run the environment checks. The default is 4-bit Qwen2.5-Coder 7B. This notebook creates a fresh LoRA on the base model. Use the Hub login cell if your dataset requires authentication or you plan to publish.
-2. In **Section 2**, the resolver checks `DATA_DIR` for `train.jsonl` and `eval.jsonl`, then for `dpo_dataset.jsonl`, then downloads `HF_DATASET_REPO`. Each pair has `prompt`, `chosen`, and `rejected` columns. The provided dataset workflow builds pairs from code acceptance. To see how to build local pairs after collecting a pool of candidates, run `python -m scripts.build_dpo_dataset --help`. [Preference dataset builder](scripts/build_dpo_dataset.py)
-3. Run **Sections 3–5** to load, train, and inspect preference metrics. For local training, set `push_to_hub=False` in the active `DPOConfig` cell before training. In **Section 6**, run only the local save lines to save the adapter and tokenizer. The default local export name is `dpo_acceptance_adapter/`.
-4. Use the same evaluation prompts from Step 4 when testing a DPO variant. To isolate the effect of the adapter, compare it with its original base model under the same settings.
+1. Open the [DPO notebook](notebooks/reward_acceptance_rate_dpo.ipynb) and set `MODEL_NAME` in **Setup**. The notebook trains a fresh LoRA adapter for that base model and creates a timestamped output path.
+2. In the **Preference dataset** section, the resolver checks `DATA_DIR` for `train.jsonl` and `eval.jsonl`, then for `dpo_dataset.jsonl`, then downloads `HF_DATASET_REPO`. Each pair has `prompt`, `chosen`, and `rejected` columns. The provided dataset workflow builds pairs from code acceptance. To see how to build local pairs after collecting a pool of candidates, run `python -m scripts.build_dpo_dataset --help`. [Preference dataset builder](scripts/build_dpo_dataset.py)
+3. Use **Run All** to train on the full preference dataset, save validation metrics and the adapter locally, and benchmark on the 1,000 Pipeline 1 prompts.
+4. To benchmark a saved DPO adapter, run **Setup**, point `benchmark_adapter_dir` in **Inference Test** to the saved `adapter/` folder, and run **Inference Test** and **Benchmark**. To isolate the effect of the adapter, compare it with its original base model under the same benchmark settings.
 
-To run DPO from a terminal with the active environment, use `python scripts/run_dpo_notebook.py --python "$(command -v python)"`. The runner executes every code cell, including the default upload calls. For local execution remove the Hub calls in Section 6 and set `push_to_hub=False` before using it. [Terminal notebook runner](scripts/run_dpo_notebook.py)
+To run DPO from a terminal with the active environment, use `MPLBACKEND=Agg python scripts/run_dpo_notebook.py --python "$(command -v python)"`. The runner executes the shared DPO notebook with its saved `MODEL_NAME`. [Terminal notebook runner](scripts/run_dpo_notebook.py)
+
+### Base model IDs for SFT and DPO
+
+| Model | `MODEL_NAME` |
+|---|---|
+| Llama 3 8B | `unsloth/llama-3-8b-bnb-4bit` |
+| Qwen3 4B Instruct 2507 | `unsloth/Qwen3-4B-Instruct-2507-bnb-4bit` |
+| Gemma 2 9B Instruct | `unsloth/gemma-2-9b-it-bnb-4bit` |
+| Mistral 7B Instruct v0.3 | `unsloth/mistral-7b-instruct-v0.3-bnb-4bit` |
+| Olmo 3 7B Instruct | `unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit` |
+
+The local `notebook_archive_20261209.zip` files in `02_SFT/` and `03_DPO/` preserve the earlier notebook versions and their saved cell output.
 
 ## 6. Evaluate rewards in simulation
 

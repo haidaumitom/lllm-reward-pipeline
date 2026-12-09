@@ -2,7 +2,7 @@
 
 ## In English
 
-The [Gemma notebook](notebooks/reward_acceptance_rate_gemma2_sft.ipynb) has two jobs. First, teach Gemma how to write quadcopter reward code. Then, give it new prompts and check the code it writes. A reward function is Python code that takes information about the quadcopter, such as its distance from the target, and returns a score.
+Choose Gemma 2 in the shared SFT notebook to follow this example. Set `MODEL_NAME = "unsloth/gemma-2-9b-it-bnb-4bit"` in **Setup**. The notebook teaches Gemma to write quadcopter reward code and then checks its replies to new prompts. A reward function is Python code that takes information about the quadcopter, such as its distance from the target, and returns a score. [SFT notebook](notebooks/reward_acceptance_rate_sft.ipynb)
 
 ### Fine-tune Gemma
 
@@ -15,7 +15,7 @@ The [Gemma notebook](notebooks/reward_acceptance_rate_gemma2_sft.ipynb) has two 
 ### Generate and benchmark under Inference Test
 
 1. **Load the trained adapter.** The notebook selects the latest saved adapter checkpoint in `outputs_dir` so Gemma can use the adjustments learned during fine-tuning.
-2. **Generate fresh answers.** The cell starting with `# Benchmark` takes prompts from [`data/test_prompts.py`](data/test_prompts.py), a separate list from Avishkar’s 710 test examples. `cfg.pipeline.num_candidates` controls how many prompts to use. The notebook currently sets it to `1000`. Set it to `5` for a quick test with the first five prompts. Gemma receives one prompt at a time and writes a new Python reply for each.
+2. **Generate fresh answers.** The cell under **Benchmark** takes prompts from a separate list of 1,000 prompts. Set `NUM_CANDIDATES = 5` for a quick test with the first five. Gemma receives one prompt at a time and writes a new Python reply for each. [Benchmark prompts](data/test_prompts.py)
 3. **Check the answers in the same benchmark run.** Pipeline 1 extracts the Python, checks syntax and allowed operations, applies the variable-name diversity rule, and runs the function on mock data. Each function should return one finite score per quadcopter. The notebook saves the prompt, reply, and reason it passed or failed.
 
 **Output.** Generated Python files, validation logs, and an acceptance rate. In the saved five-prompt run using `checkpoint-30`, four passed and one failed the runtime check, for **80% acceptance**. Pipeline 2 measures whether those rewards help a controller learn to fly in simulation.
@@ -35,7 +35,7 @@ Notebook Gemma có hai nhiệm vụ. Đầu tiên, huấn luyện Gemma viết h
 ### Inference Test — Sinh câu trả lời và chạy benchmark
 
 1. **Nạp checkpoint.** Notebook chọn checkpoint adapter mới nhất đã lưu trong `outputs_dir`, rồi chuẩn bị Gemma cùng adapter để sinh câu trả lời.
-2. **Đưa câu hỏi mới cho Gemma.** Cell bắt đầu bằng `# Benchmark` lấy câu hỏi từ [`data/test_prompts.py`](data/test_prompts.py). Đây là bộ câu hỏi riêng của benchmark, tách khỏi 710 ví dụ test của Avishkar. `cfg.pipeline.num_candidates` quy định số câu hỏi. Notebook hiện đặt giá trị này là `1000`. Đặt thành `5` để chạy thử với năm câu đầu tiên. Gemma nhận từng câu hỏi và tự viết một hàm thưởng Python.
+2. **Đưa câu hỏi mới cho Gemma.** Cell trong mục **Benchmark** lấy câu hỏi từ bộ 1.000 câu hỏi riêng. Đặt `NUM_CANDIDATES = 5` để chạy thử với năm câu đầu tiên. Gemma nhận từng câu hỏi và tự viết một hàm thưởng Python. [Câu hỏi benchmark](data/test_prompts.py)
 3. **Kiểm tra câu trả lời ngay trong cùng lần chạy.** Pipeline 1 tách mã Python khỏi câu trả lời, kiểm tra cú pháp và các thao tác được phép, kiểm tra độ đa dạng dựa trên tên biến, rồi chạy thử hàm bằng dữ liệu quadcopter giả lập. Hàm cần trả về một điểm hữu hạn cho mỗi quadcopter. Notebook lưu câu hỏi, câu trả lời và lý do mỗi ứng viên vượt qua hay bị loại.
 
 **Đầu ra** là các tệp Python, log kiểm tra và tỷ lệ chấp nhận. Trong lần chạy đã lưu với `checkpoint-30`, 4 trong 5 câu trả lời vượt qua các bước kiểm tra, đạt **80%**. Câu còn lại gặp lỗi ở bước chạy thử. Để biết các hàm thưởng đó có giúp bộ điều khiển học cách bay đến đích hay không, dự án đo kết quả bay trong mô phỏng ở Pipeline 2.
