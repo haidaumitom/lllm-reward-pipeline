@@ -1,0 +1,147 @@
+{
+  "tag": "qwen3-4b-instruct-2507-dpo",
+  "records": 1000,
+  "accepted": 303,
+  "acceptance_rate": 0.303,
+  "classes": {
+    "accepted": 303,
+    "wrong_output_shape": 277,
+    "other_runtime": 146,
+    "missing_attribute": 144,
+    "wrong_output_type": 85,
+    "prose_or_unparseable": 41,
+    "truncated_or_no_function": 2,
+    "too_similar": 2
+  },
+  "reasons": {
+    "runtime_test_failed": 652,
+    "passed_all_checks": 303,
+    "static_validation_failed": 43,
+    "too_similar_to_reference": 2
+  },
+  "top_messages": {
+    "prose_or_unparseable": {
+      "SyntaxError: '(' was never closed (<unknown>, line 27)": 3,
+      "SyntaxError: '(' was never closed (<unknown>, line 16)": 2,
+      "SyntaxError: invalid syntax (<unknown>, line 27)": 2
+    },
+    "wrong_output_type": {
+      "Output is not a torch.Tensor (got <class 'NoneType'>)": 85
+    },
+    "wrong_output_shape": {
+      "Wrong output shape: (), expected (16,)": 169,
+      "Wrong output shape: (1,), expected (16,)": 52,
+      "Wrong output shape: (3,), expected (16,)": 52
+    },
+    "other_runtime": {
+      "Runtime call failed: The size of tensor a (16) must match the size of tensor b (3) at non-singleton dimension ": 46,
+      "Runtime call failed: The size of tensor a (3) must match the size of tensor b (16) at non-singleton dimension ": 40,
+      "Runtime call failed: only one element tensors can be converted to Python scalars": 16
+    },
+    "missing_attribute": {
+      "Runtime call failed: '_DummyEnv' object has no attribute '_step_dt'": 52,
+      "Runtime call failed: '_Robot' object has no attribute 'device'": 41,
+      "Runtime call failed: '_Data' object has no attribute 'root_vel_w'": 12
+    },
+    "truncated_or_no_function": {
+      "No function definition found \u2014 code may be truncated": 2
+    }
+  },
+  "prompt_join": {
+    "joined": 1000,
+    "by_structure": {
+      "formal": {
+        "total": 204,
+        "accepted": 60,
+        "rate": 0.2941
+      },
+      "informal": {
+        "total": 285,
+        "accepted": 80,
+        "rate": 0.2807
+      },
+      "semi": {
+        "total": 211,
+        "accepted": 43,
+        "rate": 0.2038
+      },
+      "unstructured": {
+        "total": 300,
+        "accepted": 120,
+        "rate": 0.4
+      }
+    },
+    "by_flag": {
+      "adversarial=no": {
+        "total": 805,
+        "accepted": 248,
+        "rate": 0.3081
+      },
+      "adversarial=yes": {
+        "total": 195,
+        "accepted": 55,
+        "rate": 0.2821
+      },
+      "closing=no": {
+        "total": 655,
+        "accepted": 221,
+        "rate": 0.3374
+      },
+      "closing=yes": {
+        "total": 345,
+        "accepted": 82,
+        "rate": 0.2377
+      },
+      "format_line=no": {
+        "total": 631,
+        "accepted": 211,
+        "rate": 0.3344
+      },
+      "format_line=yes": {
+        "total": 369,
+        "accepted": 92,
+        "rate": 0.2493
+      }
+    },
+    "by_excluded_count": {
+      "excluded=0": {
+        "total": 122,
+        "accepted": 35,
+        "rate": 0.2869
+      },
+      "excluded=1": {
+        "total": 358,
+        "accepted": 133,
+        "rate": 0.3715
+      },
+      "excluded=2": {
+        "total": 392,
+        "accepted": 111,
+        "rate": 0.2832
+      },
+      "excluded=3": {
+        "total": 128,
+        "accepted": 24,
+        "rate": 0.1875
+      }
+    }
+  },
+  "model": "unsloth/Qwen3-4B-Instruct-2507-bnb-4bit",
+  "method": "direct_preference_optimization",
+  "training_run": "run_20261209_111755_978979",
+  "benchmark_run": "acceptance_20261209_124138_945459",
+  "prompts_file": "data/test_prompts.py",
+  "repair_feedback": false,
+  "rejected": 697,
+  "generation": {
+    "seed": 42,
+    "max_new_tokens": 512,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "eos_token_ids": [
+      151645,
+      151643
+    ]
+  },
+  "runtime_batch_size": 16
+}

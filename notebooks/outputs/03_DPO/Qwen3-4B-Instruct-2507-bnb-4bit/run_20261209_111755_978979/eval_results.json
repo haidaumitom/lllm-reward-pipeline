@@ -1,0 +1,14 @@
+{
+    "eval_entropy": 0.1383034370782721,
+    "eval_logits/chosen": -2.4936042019655758,
+    "eval_logits/rejected": -2.632827339217694,
+    "eval_logps/chosen": -355.60800881422205,
+    "eval_logps/rejected": -487.94657816413707,
+    "eval_loss": 0.0017317491583526134,
+    "eval_mean_token_accuracy": 0.8388425898915939,
+    "eval_num_tokens": 11678008.0,
+    "eval_rewards/accuracies": 1.0,
+    "eval_rewards/chosen": -4.470939567924001,
+    "eval_rewards/margins": 12.178189102929966,
+    "eval_rewards/rejected": -16.649128744620402
+}
