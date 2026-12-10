@@ -1,4 +1,4 @@
-"""Model selection and Pipeline 1 benchmarking for the fine-tuning notebooks."""
+"""Model selection and Pipeline 1 benchmarking for local notebooks."""
 
 import json
 from contextlib import chdir
@@ -12,6 +12,12 @@ MODEL_CHAT_TEMPLATES = {
     "unsloth/Qwen3-4B-Instruct-2507-bnb-4bit": "qwen3-instruct",
     "unsloth/gemma-2-9b-it-bnb-4bit": "gemma2",
     "unsloth/mistral-7b-instruct-v0.3-bnb-4bit": "mistral",
+}
+
+BENCHMARK_METHODS = {
+    "base": "base_inference",
+    "sft": "supervised_fine_tuning",
+    "dpo": "direct_preference_optimization",
 }
 
 
@@ -80,6 +86,11 @@ def run_notebook_benchmark(repo, training_dir, model, tokenizer, model_name, met
     from scripts.analyze_eval_logs import build_report, load_records
     from scripts.rate_calc import main as print_rates
 
+    method_label = BENCHMARK_METHODS[method]
+    is_base = method == "base"
+    if is_base and getattr(model, "peft_config", None):
+        raise ValueError("Load the original model without an adapter for the baseline.")
+
     cfg = load_config(repo / "configs/quadcopter.yaml")
     cfg.pipeline.prompts_file = str(repo / "data/test_prompts.py")
     cfg.pipeline.num_candidates = num_candidates
@@ -90,11 +101,16 @@ def run_notebook_benchmark(repo, training_dir, model, tokenizer, model_name, met
     configure_generation(model, tokenizer, client.chat_template)
     training_dir = Path(training_dir).resolve()
     run_dir = training_dir / f"acceptance_{datetime.now():%Y%m%d_%H%M%S_%f}"
-    run_dir.mkdir()
-    print(f"Evaluating {model_name} adapter from {training_dir}")
+    run_dir.mkdir(parents=is_base)
+    if is_base:
+        print(f"Evaluating {model_name} without an adapter")
+    else:
+        print(f"Evaluating {model_name} adapter from {training_dir}")
     torch.manual_seed(seed)
+    started = perf_counter()
     with chdir(run_dir):
         RewardGenerationOrchestrator(client, cfg).run()
+    elapsed = perf_counter() - started
 
     records = load_records(run_dir / "outputs" / "logs")
     if len(records) != num_candidates:
@@ -103,12 +119,10 @@ def run_notebook_benchmark(repo, training_dir, model, tokenizer, model_name, met
     report = build_report(records, f"{model_slug}-{method}")
     report.update({
         "model": model_name,
-        "method": {
-            "sft": "supervised_fine_tuning",
-            "dpo": "direct_preference_optimization",
-        }[method],
-        "training_run": training_dir.name,
+        "method": method_label,
+        "training_run": None if is_base else training_dir.name,
         "benchmark_run": run_dir.name,
+        "elapsed_seconds": round(elapsed, 2),
         "prompts_file": "data/test_prompts.py",
         "repair_feedback": cfg.pipeline.feedback,
         "rejected": len(records) - report["accepted"],
@@ -121,6 +135,13 @@ def run_notebook_benchmark(repo, training_dir, model, tokenizer, model_name, met
         },
         "runtime_batch_size": cfg.runtime_test.batch_size,
     })
+    if is_base:
+        report["model_revision"] = getattr(model.config, "_commit_hash", None)
+        report["generation"].update({
+            "chat_template": client.chat_template or "native",
+            "add_special_tokens": client.add_special_tokens,
+            "trim_chatml": client.trim_chatml,
+        })
     summary_path = run_dir / "acceptance.json"
     summary_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print_rates([run_dir / "outputs"])
