@@ -1,0 +1,167 @@
+{
+  "tag": "olmo-3-7b-instruct-unsloth-dpo",
+  "records": 1000,
+  "accepted": 8,
+  "acceptance_rate": 0.008,
+  "classes": {
+    "prose_or_unparseable": 319,
+    "other_runtime": 145,
+    "wrong_output_shape": 139,
+    "wrong_output_type": 138,
+    "truncated_or_no_function": 76,
+    "no_code_block": 58,
+    "missing_attribute": 58,
+    "too_similar": 27,
+    "entry_point_missing": 13,
+    "forbidden_import": 9,
+    "accepted": 8,
+    "wrong_function_name": 6,
+    "dim_out_of_range": 4
+  },
+  "reasons": {
+    "runtime_test_failed": 497,
+    "static_validation_failed": 410,
+    "no_code_block": 58,
+    "too_similar_to_reference": 27,
+    "passed_all_checks": 8
+  },
+  "top_messages": {
+    "wrong_output_type": {
+      "Output is not a torch.Tensor (got <class 'NoneType'>)": 138
+    },
+    "other_runtime": {
+      "Runtime call failed: only one element tensors can be converted to Python scalars": 30,
+      "Runtime call failed: max() received an invalid combination of arguments - got (float, Tensor), but expected on": 29,
+      "Runtime call failed: linalg_norm() received an invalid combination of arguments - got (Tensor, p=int), but exp": 9
+    },
+    "prose_or_unparseable": {
+      "SyntaxError: invalid syntax (<unknown>, line 2)": 37,
+      "SyntaxError: invalid syntax (<unknown>, line 3)": 34,
+      "SyntaxError: invalid syntax (<unknown>, line 4)": 20
+    },
+    "missing_attribute": {
+      "Runtime call failed: '_Data' object has no attribute 'get'": 3,
+      "Runtime call failed: '_Robot' object has no attribute 'device'": 3,
+      "Runtime call failed: '_Data' object has no attribute 'frame_id'": 2
+    },
+    "forbidden_import": {
+      "Forbidden import: torch.nn": 3,
+      "Forbidden ImportFrom: quaternion": 1,
+      "Forbidden import: torch.nn.functional": 1
+    },
+    "truncated_or_no_function": {
+      "No function definition found \u2014 code may be truncated": 76
+    },
+    "wrong_output_shape": {
+      "Wrong output shape: (), expected (16,)": 72,
+      "Wrong output shape: (1,), expected (16,)": 58,
+      "Wrong output shape: (3,), expected (16,)": 5
+    },
+    "entry_point_missing": {
+      "Neither '_get_rewards' nor 'compute_reward' found after exec": 13
+    },
+    "wrong_function_name": {
+      "Neither '_get_rewards' nor 'compute_reward' function found. LLM used a different function name.": 6
+    },
+    "dim_out_of_range": {
+      "Runtime call failed: Dimension out of range (expected to be in range of [-2, 1], but got 2)": 4
+    }
+  },
+  "prompt_join": {
+    "joined": 1000,
+    "by_structure": {
+      "formal": {
+        "total": 204,
+        "accepted": 2,
+        "rate": 0.0098
+      },
+      "informal": {
+        "total": 285,
+        "accepted": 3,
+        "rate": 0.0105
+      },
+      "semi": {
+        "total": 211,
+        "accepted": 2,
+        "rate": 0.0095
+      },
+      "unstructured": {
+        "total": 300,
+        "accepted": 1,
+        "rate": 0.0033
+      }
+    },
+    "by_flag": {
+      "adversarial=no": {
+        "total": 805,
+        "accepted": 6,
+        "rate": 0.0075
+      },
+      "adversarial=yes": {
+        "total": 195,
+        "accepted": 2,
+        "rate": 0.0103
+      },
+      "closing=no": {
+        "total": 655,
+        "accepted": 5,
+        "rate": 0.0076
+      },
+      "closing=yes": {
+        "total": 345,
+        "accepted": 3,
+        "rate": 0.0087
+      },
+      "format_line=no": {
+        "total": 631,
+        "accepted": 4,
+        "rate": 0.0063
+      },
+      "format_line=yes": {
+        "total": 369,
+        "accepted": 4,
+        "rate": 0.0108
+      }
+    },
+    "by_excluded_count": {
+      "excluded=0": {
+        "total": 122,
+        "accepted": 1,
+        "rate": 0.0082
+      },
+      "excluded=1": {
+        "total": 358,
+        "accepted": 3,
+        "rate": 0.0084
+      },
+      "excluded=2": {
+        "total": 392,
+        "accepted": 2,
+        "rate": 0.0051
+      },
+      "excluded=3": {
+        "total": 128,
+        "accepted": 2,
+        "rate": 0.0156
+      }
+    }
+  },
+  "model": "unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit",
+  "method": "direct_preference_optimization",
+  "training_run": "run_20261209_203243_309887",
+  "benchmark_run": "acceptance_20261209_225734_004072",
+  "prompts_file": "data/test_prompts.py",
+  "repair_feedback": false,
+  "rejected": 992,
+  "generation": {
+    "seed": 42,
+    "max_new_tokens": 512,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "eos_token_ids": [
+      100265,
+      100257
+    ]
+  },
+  "runtime_batch_size": 16
+}
