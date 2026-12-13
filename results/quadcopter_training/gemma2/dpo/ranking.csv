@@ -1,0 +1,3 @@
+training_distance_rank,group,prompt_index,rank_within_prompt,method,candidate_id,seed,iterations,num_envs,window_start,window_end,mean_final_distance_m,mean_logged_episode_length,elapsed_seconds,batch,result_status,archive_status
+1,dpo,860,1,dpo,gemma2_dpo_p0860,42,250,1024,225,249,1.826605567932129,11.0,46.82,p0860/6f7722c92955,complete,
+2,dpo,379,1,dpo,gemma2_dpo_p0379,42,250,1024,225,249,1.8520693826675414,15.0,47.82,p0379/5e58d05e0b6e,complete,
