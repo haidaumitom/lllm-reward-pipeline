@@ -1,0 +1,231 @@
+Factory assembly
+
+Isaac Lab commit 858234d06e6845d75420d2558e236526282e5da6
+Return type  torch.Tensor
+Use  task reward
+
+Coarse and fine keypoint alignment, action and action-change penalties, and engagement/success bonuses.
+Peg insertion, gear mesh, and nut threading share the hook. Task configuration supplies asset geometry, coefficients, and thresholds. Nut threading success also checks yaw.
+
+These excerpts retain source indentation and depend on the originating Isaac Lab environment.
+See ../LICENSE.IsaacLab for the Isaac Lab source license.
+
+--- _get_rewards at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_env.py:405-422 ---
+
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+    def _get_rewards(self):
+        """Update rewards and compute success statistics."""
+        # Get successful and failed envs at current timestep
+        check_rot = self.cfg_task.name == "nut_thread"
+        curr_successes = self._get_curr_successes(
+            success_threshold=self.cfg_task.success_threshold, check_rot=check_rot
+        )
+
+        rew_dict, rew_scales = self._get_factory_rew_dict(curr_successes)
+
+        rew_buf = torch.zeros_like(rew_dict["kp_coarse"])
+        for rew_name, rew in rew_dict.items():
+            rew_buf += rew_dict[rew_name] * rew_scales[rew_name]
+
+        self.prev_actions = self.actions.clone()
+
+        self._log_factory_metrics(rew_dict, curr_successes)
+        return rew_buf
+
+--- _get_factory_rew_dict at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_env.py:424-486 ---
+
+    def _get_factory_rew_dict(self, curr_successes):
+        """Compute reward terms at current timestep."""
+        rew_dict, rew_scales = {}, {}
+
+        # Compute pos of keypoints on held asset, and fixed asset in world frame
+        held_base_pos, held_base_quat = factory_utils.get_held_base_pose(
+            self.held_pos, self.held_quat, self.cfg_task.name, self.cfg_task.fixed_asset_cfg, self.num_envs, self.device
+        )
+        target_held_base_pos, target_held_base_quat = factory_utils.get_target_held_base_pose(
+            self.fixed_pos,
+            self.fixed_quat,
+            self.cfg_task.name,
+            self.cfg_task.fixed_asset_cfg,
+            self.num_envs,
+            self.device,
+        )
+
+        keypoints_held = torch.zeros((self.num_envs, self.cfg_task.num_keypoints, 3), device=self.device)
+        keypoints_fixed = torch.zeros((self.num_envs, self.cfg_task.num_keypoints, 3), device=self.device)
+        offsets = factory_utils.get_keypoint_offsets(self.cfg_task.num_keypoints, self.device)
+        keypoint_offsets = offsets * self.cfg_task.keypoint_scale
+        for idx, keypoint_offset in enumerate(keypoint_offsets):
+            keypoints_held[:, idx] = torch_utils.tf_combine(
+                held_base_quat,
+                held_base_pos,
+                torch.tensor([1.0, 0.0, 0.0, 0.0], device=self.device).unsqueeze(0).repeat(self.num_envs, 1),
+                keypoint_offset.repeat(self.num_envs, 1),
+            )[1]
+            keypoints_fixed[:, idx] = torch_utils.tf_combine(
+                target_held_base_quat,
+                target_held_base_pos,
+                torch.tensor([1.0, 0.0, 0.0, 0.0], device=self.device).unsqueeze(0).repeat(self.num_envs, 1),
+                keypoint_offset.repeat(self.num_envs, 1),
+            )[1]
+        keypoint_dist = torch.norm(keypoints_held - keypoints_fixed, p=2, dim=-1).mean(-1)
+
+        a0, b0 = self.cfg_task.keypoint_coef_baseline
+        a1, b1 = self.cfg_task.keypoint_coef_coarse
+        a2, b2 = self.cfg_task.keypoint_coef_fine
+        # Action penalties.
+        action_penalty_ee = torch.norm(self.actions, p=2)
+        action_grad_penalty = torch.norm(self.actions - self.prev_actions, p=2, dim=-1)
+        curr_engaged = self._get_curr_successes(success_threshold=self.cfg_task.engage_threshold, check_rot=False)
+
+        rew_dict = {
+            "kp_baseline": factory_utils.squashing_fn(keypoint_dist, a0, b0),
+            "kp_coarse": factory_utils.squashing_fn(keypoint_dist, a1, b1),
+            "kp_fine": factory_utils.squashing_fn(keypoint_dist, a2, b2),
+            "action_penalty_ee": action_penalty_ee,
+            "action_grad_penalty": action_grad_penalty,
+            "curr_engaged": curr_engaged.float(),
+            "curr_success": curr_successes.float(),
+        }
+        rew_scales = {
+            "kp_baseline": 1.0,
+            "kp_coarse": 1.0,
+            "kp_fine": 1.0,
+            "action_penalty_ee": -self.cfg_task.action_penalty_ee_scale,
+            "action_grad_penalty": -self.cfg_task.action_grad_penalty_scale,
+            "curr_engaged": 1.0,
+            "curr_success": 1.0,
+        }
+        return rew_dict, rew_scales
+
+--- _get_curr_successes at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_env.py:343-382 ---
+
+    def _get_curr_successes(self, success_threshold, check_rot=False):
+        """Get success mask at current timestep."""
+        curr_successes = torch.zeros((self.num_envs,), dtype=torch.bool, device=self.device)
+
+        held_base_pos, held_base_quat = factory_utils.get_held_base_pose(
+            self.held_pos, self.held_quat, self.cfg_task.name, self.cfg_task.fixed_asset_cfg, self.num_envs, self.device
+        )
+        target_held_base_pos, target_held_base_quat = factory_utils.get_target_held_base_pose(
+            self.fixed_pos,
+            self.fixed_quat,
+            self.cfg_task.name,
+            self.cfg_task.fixed_asset_cfg,
+            self.num_envs,
+            self.device,
+        )
+
+        xy_dist = torch.linalg.vector_norm(target_held_base_pos[:, 0:2] - held_base_pos[:, 0:2], dim=1)
+        z_disp = held_base_pos[:, 2] - target_held_base_pos[:, 2]
+
+        is_centered = torch.where(xy_dist < 0.0025, torch.ones_like(curr_successes), torch.zeros_like(curr_successes))
+        # Height threshold to target
+        fixed_cfg = self.cfg_task.fixed_asset_cfg
+        if self.cfg_task.name == "peg_insert" or self.cfg_task.name == "gear_mesh":
+            height_threshold = fixed_cfg.height * success_threshold
+        elif self.cfg_task.name == "nut_thread":
+            height_threshold = fixed_cfg.thread_pitch * success_threshold
+        else:
+            raise NotImplementedError("Task not implemented")
+        is_close_or_below = torch.where(
+            z_disp < height_threshold, torch.ones_like(curr_successes), torch.zeros_like(curr_successes)
+        )
+        curr_successes = torch.logical_and(is_centered, is_close_or_below)
+
+        if check_rot:
+            _, _, curr_yaw = torch_utils.get_euler_xyz(self.fingertip_midpoint_quat)
+            curr_yaw = factory_utils.wrap_yaw(curr_yaw)
+            is_rotated = curr_yaw < self.cfg_task.ee_success_yaw
+            curr_successes = torch.logical_and(curr_successes, is_rotated)
+
+        return curr_successes
+
+--- _log_factory_metrics at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_env.py:384-403 ---
+
+    def _log_factory_metrics(self, rew_dict, curr_successes):
+        """Keep track of episode statistics and log rewards."""
+        # Only log episode success rates at the end of an episode.
+        if torch.any(self.reset_buf):
+            self.extras["successes"] = torch.count_nonzero(curr_successes) / self.num_envs
+
+        # Get the time at which an episode first succeeds.
+        first_success = torch.logical_and(curr_successes, torch.logical_not(self.ep_succeeded))
+        self.ep_succeeded[curr_successes] = 1
+
+        first_success_ids = first_success.nonzero(as_tuple=False).squeeze(-1)
+        self.ep_success_times[first_success_ids] = self.episode_length_buf[first_success_ids]
+        nonzero_success_ids = self.ep_success_times.nonzero(as_tuple=False).squeeze(-1)
+
+        if len(nonzero_success_ids) > 0:  # Only log for successful episodes.
+            success_times = self.ep_success_times[nonzero_success_ids].sum() / len(nonzero_success_ids)
+            self.extras["success_times"] = success_times
+
+        for rew_name, rew in rew_dict.items():
+            self.extras[f"logs_rew_{rew_name}"] = rew.mean()
+
+--- get_keypoint_offsets at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_utils.py:12-16 ---
+
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+def get_keypoint_offsets(num_keypoints, device):
+    """Get uniformly-spaced keypoints along a line of unit length, centered at 0."""
+    keypoint_offsets = torch.zeros((num_keypoints, 3), device=device)
+    keypoint_offsets[:, -1] = torch.linspace(0.0, 1.0, num_keypoints, device=device) - 0.5
+    return keypoint_offsets
+
+--- get_held_base_pose at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_utils.py:70-78 ---
+
+def get_held_base_pose(held_pos, held_quat, task_name, fixed_asset_cfg, num_envs, device):
+    """Get current poses for keypoint and success computation."""
+    held_base_pos_local = get_held_base_pos_local(task_name, fixed_asset_cfg, num_envs, device)
+    held_base_quat_local = torch.tensor([1.0, 0.0, 0.0, 0.0], device=device).unsqueeze(0).repeat(num_envs, 1)
+
+    held_base_quat, held_base_pos = torch_utils.tf_combine(
+        held_quat, held_pos, held_base_quat_local, held_base_pos_local
+    )
+    return held_base_pos, held_base_quat
+
+--- get_target_held_base_pose at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_utils.py:81-102 ---
+
+def get_target_held_base_pose(fixed_pos, fixed_quat, task_name, fixed_asset_cfg, num_envs, device):
+    """Get target poses for keypoint and success computation."""
+    fixed_success_pos_local = torch.zeros((num_envs, 3), device=device)
+    if task_name == "peg_insert":
+        fixed_success_pos_local[:, 2] = 0.0
+    elif task_name == "gear_mesh":
+        gear_base_offset = fixed_asset_cfg.medium_gear_base_offset
+        fixed_success_pos_local[:, 0] = gear_base_offset[0]
+        fixed_success_pos_local[:, 2] = gear_base_offset[2]
+    elif task_name == "nut_thread":
+        head_height = fixed_asset_cfg.base_height
+        shank_length = fixed_asset_cfg.height
+        thread_pitch = fixed_asset_cfg.thread_pitch
+        fixed_success_pos_local[:, 2] = head_height + shank_length - thread_pitch * 1.5
+    else:
+        raise NotImplementedError("Task not implemented")
+    fixed_success_quat_local = torch.tensor([1.0, 0.0, 0.0, 0.0], device=device).unsqueeze(0).repeat(num_envs, 1)
+
+    target_held_base_quat, target_held_base_pos = torch_utils.tf_combine(
+        fixed_quat, fixed_pos, fixed_success_quat_local, fixed_success_pos_local
+    )
+    return target_held_base_pos, target_held_base_quat
+
+--- squashing_fn at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_utils.py:105-107 ---
+
+def squashing_fn(x, a, b):
+    """Compute bounded reward function."""
+    return 1 / (torch.exp(a * x) + b + torch.exp(-a * x))
+
+--- wrap_yaw at source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_utils.py:26-28 ---
+
+def wrap_yaw(angle):
+    """Ensure yaw stays within range."""
+    return torch.where(angle > np.deg2rad(235), angle - 2 * np.pi, angle)

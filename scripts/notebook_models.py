@@ -21,6 +21,15 @@ BENCHMARK_METHODS = {
 }
 
 
+def prepare_notebook_tokenizer(tokenizer, model_name):
+    chat_template = MODEL_CHAT_TEMPLATES.get(model_name)
+    if chat_template is not None:
+        from unsloth.chat_templates import get_chat_template
+
+        tokenizer = get_chat_template(tokenizer, chat_template=chat_template, map_eos_token=False)
+    return tokenizer
+
+
 def load_model_class(model_name):
     from unsloth import FastLanguageModel, FastModel
 

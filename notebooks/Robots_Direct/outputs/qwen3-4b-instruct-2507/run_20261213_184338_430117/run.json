@@ -1,0 +1,27 @@
+{
+  "dataset": "direct_sft_v0",
+  "model": "unsloth/Qwen3-4B-Instruct-2507-bnb-4bit",
+  "seed": 42,
+  "max_steps": 30,
+  "max_seq_length": 2048,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "loss_scope": "full_conversation",
+  "splits": {
+    "train": {
+      "file": "data/direct_sft/train.jsonl",
+      "rows": 580,
+      "sha256": "ccd9ac35166041de07967ba4416ea86b7518a2f8ac082331985ea251a5200027"
+    },
+    "validation": {
+      "file": "data/direct_sft/validation.jsonl",
+      "rows": 100,
+      "sha256": "bc30eaa6038e0e03f15f767f8a199135b2b3eae96b160c29b3c1c144f05576f4"
+    },
+    "test": {
+      "file": "data/direct_sft/test.jsonl",
+      "rows": 100,
+      "sha256": "53fc6b1ab7bf4643d8ba8dd8359d50bfac47bf81860ddd9bb745cd948a42e75e"
+    }
+  }
+}

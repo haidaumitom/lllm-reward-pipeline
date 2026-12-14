@@ -1,0 +1,179 @@
+Franka drawer opening
+
+Isaac Lab commit 858234d06e6845d75420d2558e236526282e5da6
+Return type  torch.Tensor
+Use  task reward
+
+Gripper-to-drawer proximity, gripper alignment, drawer opening amount, finger placement, and action cost, with bonuses at three opening thresholds.
+Requires robot/cabinet joint state, finger positions, grasp axes, and coefficients from FrankaCabinetEnvCfg. tf_vector and tf_combine are imported from Isaac Sim.
+
+These excerpts retain source indentation and depend on the originating Isaac Lab environment.
+See ../LICENSE.IsaacLab for the Isaac Lab source license.
+
+--- _get_rewards at source/isaaclab_tasks/isaaclab_tasks/direct/franka_cabinet/franka_cabinet_env.py:298-324 ---
+
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+    def _get_rewards(self) -> torch.Tensor:
+        # Refresh the intermediate values after the physics steps
+        self._compute_intermediate_values()
+        robot_left_finger_pos = self._robot.data.body_pos_w[:, self.left_finger_link_idx]
+        robot_right_finger_pos = self._robot.data.body_pos_w[:, self.right_finger_link_idx]
+
+        return self._compute_rewards(
+            self.actions,
+            self._cabinet.data.joint_pos,
+            self.robot_grasp_pos,
+            self.drawer_grasp_pos,
+            self.robot_grasp_rot,
+            self.drawer_grasp_rot,
+            robot_left_finger_pos,
+            robot_right_finger_pos,
+            self.gripper_forward_axis,
+            self.drawer_inward_axis,
+            self.gripper_up_axis,
+            self.drawer_up_axis,
+            self.num_envs,
+            self.cfg.dist_reward_scale,
+            self.cfg.rot_reward_scale,
+            self.cfg.open_reward_scale,
+            self.cfg.action_penalty_scale,
+            self.cfg.finger_reward_scale,
+            self._robot.data.joint_pos,
+        )
+
+--- _compute_rewards at source/isaaclab_tasks/isaaclab_tasks/direct/franka_cabinet/franka_cabinet_env.py:394-473 ---
+
+    def _compute_rewards(
+        self,
+        actions,
+        cabinet_dof_pos,
+        franka_grasp_pos,
+        drawer_grasp_pos,
+        franka_grasp_rot,
+        drawer_grasp_rot,
+        franka_lfinger_pos,
+        franka_rfinger_pos,
+        gripper_forward_axis,
+        drawer_inward_axis,
+        gripper_up_axis,
+        drawer_up_axis,
+        num_envs,
+        dist_reward_scale,
+        rot_reward_scale,
+        open_reward_scale,
+        action_penalty_scale,
+        finger_reward_scale,
+        joint_positions,
+    ):
+        # distance from hand to the drawer
+        d = torch.norm(franka_grasp_pos - drawer_grasp_pos, p=2, dim=-1)
+        dist_reward = 1.0 / (1.0 + d**2)
+        dist_reward *= dist_reward
+        dist_reward = torch.where(d <= 0.02, dist_reward * 2, dist_reward)
+
+        axis1 = tf_vector(franka_grasp_rot, gripper_forward_axis)
+        axis2 = tf_vector(drawer_grasp_rot, drawer_inward_axis)
+        axis3 = tf_vector(franka_grasp_rot, gripper_up_axis)
+        axis4 = tf_vector(drawer_grasp_rot, drawer_up_axis)
+
+        dot1 = (
+            torch.bmm(axis1.view(num_envs, 1, 3), axis2.view(num_envs, 3, 1)).squeeze(-1).squeeze(-1)
+        )  # alignment of forward axis for gripper
+        dot2 = (
+            torch.bmm(axis3.view(num_envs, 1, 3), axis4.view(num_envs, 3, 1)).squeeze(-1).squeeze(-1)
+        )  # alignment of up axis for gripper
+        # reward for matching the orientation of the hand to the drawer (fingers wrapped)
+        rot_reward = 0.5 * (torch.sign(dot1) * dot1**2 + torch.sign(dot2) * dot2**2)
+
+        # regularization on the actions (summed for each environment)
+        action_penalty = torch.sum(actions**2, dim=-1)
+
+        # how far the cabinet has been opened out
+        open_reward = cabinet_dof_pos[:, self.drawer_joint_idx]  # drawer_top_joint
+
+        # penalty for distance of each finger from the drawer handle
+        lfinger_dist = franka_lfinger_pos[:, 2] - drawer_grasp_pos[:, 2]
+        rfinger_dist = drawer_grasp_pos[:, 2] - franka_rfinger_pos[:, 2]
+        finger_dist_penalty = torch.zeros_like(lfinger_dist)
+        finger_dist_penalty += torch.where(lfinger_dist < 0, lfinger_dist, torch.zeros_like(lfinger_dist))
+        finger_dist_penalty += torch.where(rfinger_dist < 0, rfinger_dist, torch.zeros_like(rfinger_dist))
+
+        rewards = (
+            dist_reward_scale * dist_reward
+            + rot_reward_scale * rot_reward
+            + open_reward_scale * open_reward
+            + finger_reward_scale * finger_dist_penalty
+            - action_penalty_scale * action_penalty
+        )
+
+        self.extras["log"] = {
+            "dist_reward": (dist_reward_scale * dist_reward).mean(),
+            "rot_reward": (rot_reward_scale * rot_reward).mean(),
+            "open_reward": (open_reward_scale * open_reward).mean(),
+            "action_penalty": (-action_penalty_scale * action_penalty).mean(),
+            "left_finger_distance_reward": (finger_reward_scale * lfinger_dist).mean(),
+            "right_finger_distance_reward": (finger_reward_scale * rfinger_dist).mean(),
+            "finger_dist_penalty": (finger_reward_scale * finger_dist_penalty).mean(),
+        }
+
+        # bonus for opening drawer properly
+        drawer_pos = cabinet_dof_pos[:, self.drawer_joint_idx]
+        rewards = torch.where(drawer_pos > 0.01, rewards + 0.25, rewards)
+        rewards = torch.where(drawer_pos > 0.2, rewards + 0.25, rewards)
+        rewards = torch.where(drawer_pos > 0.35, rewards + 0.25, rewards)
+
+        return rewards
+
+--- _compute_intermediate_values at source/isaaclab_tasks/isaaclab_tasks/direct/franka_cabinet/franka_cabinet_env.py:370-392 ---
+Refresh grasp transforms from simulation.
+
+    def _compute_intermediate_values(self, env_ids: torch.Tensor | None = None):
+        if env_ids is None:
+            env_ids = self._robot._ALL_INDICES
+
+        hand_pos = self._robot.data.body_pos_w[env_ids, self.hand_link_idx]
+        hand_rot = self._robot.data.body_quat_w[env_ids, self.hand_link_idx]
+        drawer_pos = self._cabinet.data.body_pos_w[env_ids, self.drawer_link_idx]
+        drawer_rot = self._cabinet.data.body_quat_w[env_ids, self.drawer_link_idx]
+        (
+            self.robot_grasp_rot[env_ids],
+            self.robot_grasp_pos[env_ids],
+            self.drawer_grasp_rot[env_ids],
+            self.drawer_grasp_pos[env_ids],
+        ) = self._compute_grasp_transforms(
+            hand_rot,
+            hand_pos,
+            self.robot_local_grasp_rot[env_ids],
+            self.robot_local_grasp_pos[env_ids],
+            drawer_rot,
+            drawer_pos,
+            self.drawer_local_grasp_rot[env_ids],
+            self.drawer_local_grasp_pos[env_ids],
+        )
+
+--- _compute_grasp_transforms at source/isaaclab_tasks/isaaclab_tasks/direct/franka_cabinet/franka_cabinet_env.py:475-493 ---
+Use Isaac Sim transform utilities.
+
+    def _compute_grasp_transforms(
+        self,
+        hand_rot,
+        hand_pos,
+        franka_local_grasp_rot,
+        franka_local_grasp_pos,
+        drawer_rot,
+        drawer_pos,
+        drawer_local_grasp_rot,
+        drawer_local_grasp_pos,
+    ):
+        global_franka_rot, global_franka_pos = tf_combine(
+            hand_rot, hand_pos, franka_local_grasp_rot, franka_local_grasp_pos
+        )
+        global_drawer_rot, global_drawer_pos = tf_combine(
+            drawer_rot, drawer_pos, drawer_local_grasp_rot, drawer_local_grasp_pos
+        )
+
+        return global_franka_rot, global_franka_pos, global_drawer_rot, global_drawer_pos

@@ -1,0 +1,922 @@
+{
+  "scope": "Held-out reward code and task-specific CPU behavior fixtures",
+  "totals": {
+    "total": 52,
+    "accepted": 24,
+    "acceptance_rate": 0.46153846153846156,
+    "status_counts": {
+      "accepted": 24,
+      "fixture_failed": 9,
+      "invalid_code": 5,
+      "unsupported_code": 14
+    }
+  },
+  "by_task": {
+    "Isaac-Ant-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-AutoMate-Assembly-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-AutoMate-Disassembly-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cart-Double-Pendulum-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Box-Box-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Box-Discrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Box-MultiDiscrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "invalid_code": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Dict-Box-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Dict-Discrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Dict-MultiDiscrete-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Tuple-Box-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Tuple-Discrete-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Camera-Showcase-Tuple-MultiDiscrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Cartpole-Depth-Camera-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Cartpole-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-RGB-Camera-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Box-Box-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Box-Discrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "invalid_code": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Box-MultiDiscrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Dict-Box-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Dict-Discrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Dict-MultiDiscrete-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Discrete-Box-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Discrete-Discrete-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Discrete-MultiDiscrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-MultiDiscrete-Box-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-MultiDiscrete-Discrete-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-MultiDiscrete-MultiDiscrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Tuple-Box-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "invalid_code": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Tuple-Discrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Cartpole-Showcase-Tuple-MultiDiscrete-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "invalid_code": 1
+      }
+    },
+    "Isaac-Factory-GearMesh-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Factory-NutThread-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Factory-PegInsert-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Forge-GearMesh-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Forge-NutThread-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Forge-PegInsert-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Franka-Cabinet-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Humanoid-AMP-Dance-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Humanoid-AMP-Run-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Humanoid-AMP-Walk-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Humanoid-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Quadcopter-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Repose-Cube-Allegro-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Repose-Cube-Shadow-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Repose-Cube-Shadow-OpenAI-FF-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    },
+    "Isaac-Repose-Cube-Shadow-OpenAI-LSTM-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "invalid_code": 1
+      }
+    },
+    "Isaac-Repose-Cube-Shadow-Vision-Direct-Play-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Repose-Cube-Shadow-Vision-Direct-v0": {
+      "total": 1,
+      "accepted": 1,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 1
+      }
+    },
+    "Isaac-Shadow-Hand-Over-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Velocity-Flat-Anymal-C-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "fixture_failed": 1
+      }
+    },
+    "Isaac-Velocity-Rough-Anymal-C-Direct-v0": {
+      "total": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "status_counts": {
+        "unsupported_code": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_01",
+      "task_id": "Isaac-Cartpole-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.08 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balanced = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(angle.dtype)\n    score = upright + cart_speed_cost + balanced\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_01_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Box-Box-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balance_cost = upright + cart_speed_cost\n    fall_penalty = torch.full_like(balance_cost, -2.0, dtype=balance_cost.dtype)\n    score = balance_cost + 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(balance_cost.dtype)\n    score = torch.where(self.reset_terminated, fall_penalty, score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_02_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Box-Discrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "AssertionError: cartpole_cart_speed_cost_settled_bonus / Different fallen states receive the same fixed penalty: expected -2.0",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balance_cost = upright + cart_speed_cost\n    fall_penalty = torch.where(self.reset_terminated, torch.full_like(balance_cost, -2.0), torch.zeros_like(balance_cost))\n    bookmarked = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25))\n    score = balance_cost + bookmarked + fall_penalty\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_03_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Box-MultiDiscrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "invalid_code",
+      "reason": "invalid syntax (<unknown>, line 5)",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balanced_bonus = 0.35.0 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25))\n    score = upright + cart_speed_cost + balanced_bonus\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_04_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Dict-Box-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    pole_speed_cost = -0.08 * self.joint_vel[:, self._pole_dof_idx[0]].square()\n    balance = upright + cart_speed_cost + pole_speed_cost\n    bonus = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(angle.dtype)\n    score = balance + bonus\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_05_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Dict-Discrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "AssertionError: cartpole_cart_speed_cost_settled_bonus / Different fallen states receive the same fixed penalty: expected -2.0",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.25 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balance_cost = upright + cart_speed_cost\n    fall_penalty = torch.where(self.reset_terminated, torch.full_like(balance_cost, -2.0), torch.zeros_like(balance_cost))\n    bookkeeping = 1.5 * (angle.abs() <= 0.12) * (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)\n    score = balance_cost + 0.35 * bookkeeping + fall_penalty\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_06_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Dict-MultiDiscrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.2 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    score = upright + cart_speed_cost\n    fall_penalty = torch.full_like(score, -2.0, dtype=score.dtype)\n    close = (angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)\n    score = torch.where(close, score + 0.35, score)\n    score = torch.where(self.reset_terminated, fall_penalty, score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_07_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Tuple-Box-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "ValueError: cartpole_cart_speed_cost_settled_bonus / Only a still upright pole receives the bonus: expected state 0 to score above state 1; [1.350000023841858, 1.350000023841858]",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balance_cost = upright + cart_speed_cost\n    fall_penalty = torch.full_like(balance_cost, -2.0, dtype=balance_cost.dtype)\n    score = balance_cost + (0.35 * (angle.abs().clamp(max=0.12) < 0.12) * (angle.abs().square().clamp(max=0.0625) < 0.0625))\n    score = torch.where(self.reset_terminated, fall_penalty, score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_08_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Tuple-Discrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    pole_speed_cost = -0.04 * self.joint_vel[:, self._pole_dof_idx[0]].square()\n    balance = upright + cart_speed_cost + pole_speed_cost\n    book = torch.where((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25), torch.full_like(angle, 0.35), torch.zeros_like(angle))\n    score = balance + book\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_09_01",
+      "task_id": "Isaac-Cartpole-Camera-Showcase-Tuple-MultiDiscrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "AssertionError: cartpole_cart_speed_cost_settled_bonus / Different fallen states receive the same fixed penalty: expected -2.0",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balance_cost = upright + cart_speed_cost\n    bookkeeping = torch.where(self.reset_terminated, torch.full_like(balance_cost, -2.0), balance_cost)\n    bookkeeping = bookkeeping + 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(balance_cost.dtype)\n    return bookkeeping"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_10_01",
+      "task_id": "Isaac-Cartpole-Depth-Camera-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: angle.abs().le",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balance_cost = upright + cart_speed_cost\n    bookkeeping = 0.35 * (angle.abs().le(0.12)).to(angle.dtype) * (self.joint_vel[:, self._pole_dof_idx[0]].abs().le(0.25).to(angle.dtype)).to(angle.dtype)\n    score = balance_cost + bookkeeping\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_11_01",
+      "task_id": "Isaac-Cartpole-RGB-Camera-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.15 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balance = upright + cart_speed_cost\n    pole_speed_cost = -0.15 * self.joint_vel[:, self._pole_dof_idx[0]].square()\n    bonus = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(angle.dtype)\n    score = balance + pole_speed_cost + bonus\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_12_01",
+      "task_id": "Isaac-Cartpole-Showcase-Box-Box-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.2 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balanced_cost = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(angle.dtype)\n    score = upright + cart_speed_cost + balanced_cost\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_13_01",
+      "task_id": "Isaac-Cartpole-Showcase-Box-Discrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "invalid_code",
+      "reason": "invalid syntax (<unknown>, line 6)",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    pole_speed_cost = -0.05 * self.joint_vel[:, self._pole_dof_idx[0]].square()\n    balanced_bonus = 0.35.0 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25))\n    score = upright + cart_speed_cost + pole_speed_cost + balanced_bonus\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_14_01",
+      "task_id": "Isaac-Cartpole-Showcase-Box-MultiDiscrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "AssertionError: cartpole_cart_speed_cost_settled_bonus / Different fallen states receive the same fixed penalty: expected -2.0",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.15 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    pole_speed_cost = -0.05 * self.joint_vel[:, self._pole_dof_idx[0]].square()\n    balance = upright + cart_speed_cost + pole_speed_cost\n    bookkeeping = torch.full_like(balance, 0.0, dtype=balance.dtype)\n    bookkeeping = torch.where(self.reset_terminated, torch.full_like(bookkeeping, -2.0), bookkeeping)\n    bookkeeping = torch.where((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25), bookkeeping + 0.35, bookkeeping)\n    score = balance + bookkeeping\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_15_01",
+      "task_id": "Isaac-Cartpole-Showcase-Dict-Box-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balanced_cost = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(angle.dtype)\n    score = upright + cart_speed_cost + balanced_cost\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_16_01",
+      "task_id": "Isaac-Cartpole-Showcase-Dict-Discrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: (angle.abs().square() + self.joint_vel[:, self._pole_dof_idx[0]].square()).le_",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.15 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balance = upright + cart_speed_cost\n    book = 0.35 * ((angle.abs() <= 0.12).to(angle.dtype) * (angle.abs().square() + self.joint_vel[:, self._pole_dof_idx[0]].square()).le_(0.0625).to(angle.dtype))\n    score = balance + book\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_17_01",
+      "task_id": "Isaac-Cartpole-Showcase-Dict-MultiDiscrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    score = upright + cart_speed_cost\n    pole_near = (angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)\n    score = torch.where(pole_near, score + 0.35, score)\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_18_01",
+      "task_id": "Isaac-Cartpole-Showcase-Discrete-Box-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.24 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balanced = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(angle.dtype)\n    score = upright + cart_speed_cost + balanced\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_19_01",
+      "task_id": "Isaac-Cartpole-Showcase-Discrete-Discrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.25 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    score = upright + cart_speed_cost\n    pole_near = (angle.abs() <= 0.12).to(angle.dtype)\n    pole_speed = self.joint_vel[:, self._pole_dof_idx[0]].abs()\n    bonus = 0.35 * pole_near * (pole_speed <= 0.25).to(angle.dtype)\n    score = score + bonus\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_20_01",
+      "task_id": "Isaac-Cartpole-Showcase-Discrete-MultiDiscrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: score.add",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    score = upright + cart_speed_cost\n    fall_penalty = torch.full_like(score, -2.0, dtype=self.joint_pos.dtype)\n    balance_bonus = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(score.dtype)\n    score = torch.where(self.reset_terminated, fall_penalty, score)\n    score = torch.where(self.reset_terminated, fall_penalty, score)\n    score = torch.where(self.reset_terminated, fall_penalty, score)\n    score = score.add(balance_bonus)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_21_01",
+      "task_id": "Isaac-Cartpole-Showcase-MultiDiscrete-Box-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    pole_speed_cost = -0.08 * self.joint_vel[:, self._pole_dof_idx[0]].square()\n    balance = upright + cart_speed_cost + pole_speed_cost\n    book = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(angle.dtype)\n    score = balance + book\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_22_01",
+      "task_id": "Isaac-Cartpole-Showcase-MultiDiscrete-Discrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balanced_bonus = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(angle.dtype)\n    score = upright + cart_speed_cost + balanced_bonus\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_23_01",
+      "task_id": "Isaac-Cartpole-Showcase-MultiDiscrete-MultiDiscrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: angle.abs().le_",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    score = upright + cart_speed_cost\n    standing_bonus = 0.35 * (angle.abs().le_(0.12) * (self.joint_vel[:, self._pole_dof_idx[0]].abs().le_(0.25)))\n    score = score + standing_bonus\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_24_01",
+      "task_id": "Isaac-Cartpole-Showcase-Tuple-Box-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "invalid_code",
+      "reason": "invalid syntax (<unknown>, line 5)",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.075 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balanced = 0.35.0 * (angle.abs().le_(0.12).to(angle.dtype) * angle.abs().le_(0.12).to(angle.dtype))\n    score = upright + cart_speed_cost + balanced\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_25_01",
+      "task_id": "Isaac-Cartpole-Showcase-Tuple-Discrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "AssertionError: cartpole_cart_speed_cost_settled_bonus / Different fallen states receive the same fixed penalty: expected -2.0",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    score = upright + cart_speed_cost\n    fall_penalty = self.reset_terminated.float() * -2.0\n    score = torch.where(self.reset_terminated, fall_penalty, score)\n    pole_bonus = 0.35 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25)).to(score.dtype)\n    score = score + pole_bonus\n    return score"
+    },
+    {
+      "id": "cartpole_cart_speed_cost_settled_bonus_alias_26_01",
+      "task_id": "Isaac-Cartpole-Showcase-Tuple-MultiDiscrete-Direct-v0",
+      "recipe_id": "cartpole_cart_speed_cost_settled_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "invalid_code",
+      "reason": "invalid syntax (<unknown>, line 5)",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    angle = self.joint_pos[:, self._pole_dof_idx[0]]\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    cart_speed_cost = -0.12 * self.joint_vel[:, self._cart_dof_idx[0]].square()\n    balanced_bonus = 0.35.0 * ((angle.abs() <= 0.12) & (self.joint_vel[:, self._pole_dof_idx[0]].abs() <= 0.25))\n    score = upright + cart_speed_cost + balanced_bonus\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "locomotion_heading_turning_cost_01",
+      "task_id": "Isaac-Ant-Direct-v0",
+      "recipe_id": "locomotion_heading_turning_cost",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    progress = 0.45 * (self.potentials - self.prev_potentials)\n    toward = 1.2 * torch.tanh(0.8 * self.heading_proj)\n    cost = -0.04 * self.angvel_loc.square().sum(dim=-1)\n    score = progress + toward + cost\n    score = torch.where(self.reset_terminated, torch.full_like(score, -2.0), score)\n    return score"
+    },
+    {
+      "id": "locomotion_heading_turning_cost_alias_01_01",
+      "task_id": "Isaac-Humanoid-Direct-v0",
+      "recipe_id": "locomotion_heading_turning_cost",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 5,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    progress = 0.6 * self.heading_proj\n    progress = progress.clamp(-0.35, 0.35)\n    potential_gain = 0.2 * (self.potentials - self.prev_potentials)\n    reward = potential_gain + progress\n    turn_cost = -0.15 * torch.clamp(self.angvel_loc[:, 2].abs(), 0.7).square()\n    reward = reward + turn_cost\n    reward = torch.where(self.reset_terminated, torch.full_like(reward, -2.0), reward)\n    return reward"
+    },
+    {
+      "id": "anymal_yaw_tracking_bounce_cost_01",
+      "task_id": "Isaac-Velocity-Flat-Anymal-C-Direct-v0",
+      "recipe_id": "anymal_yaw_tracking_bounce_cost",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "ValueError: anymal_yaw_tracking_bounce_cost / Level motion beats bouncing: expected state 0 to score above state 1; [0.07680800557136536, 0.07890800386667252]",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    x = self._robot.data.root_lin_vel_b[:, 0]\n    y = self._robot.data.root_lin_vel_b[:, 1]\n    v = torch.sqrt(x**2 + y**2)\n    cmd_v = self._commands[:, 0]\n    tracking = 1.3 * torch.exp(-0.5 * ((v - cmd_v) / 0.25).square())\n    yaw_rate = self._robot.data.root_ang_vel_b[:, 2]\n    match = 1.2 * torch.exp(1.5 * (yaw_rate / 0.4).clamp(-1.5, 1.5))\n    vertical = -0.15 * self._robot.data.root_lin_vel_b[:, 2]\n    score = tracking + match + vertical\n    score = score * self.step_dt\n    return score"
+    },
+    {
+      "id": "anymal_yaw_tracking_bounce_cost_alias_01_01",
+      "task_id": "Isaac-Velocity-Rough-Anymal-C-Direct-v0",
+      "recipe_id": "anymal_yaw_tracking_bounce_cost",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: self._robot.data.root_ang_vel_b[:, 2].mul",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    planar = self._robot.data.root_lin_vel_b[:, :2]\n    commanded = self._commands[:, :2]\n    tracking = 0.5 * ((planar - commanded) / (0.2 + 0.1 * torch.linalg.vector_norm(commanded, dim=-1))).square().sum(dim=-1)\n    yaw_match = 0.2 * self._robot.data.root_ang_vel_b[:, 2].mul(self._commands[:, 2]).clamp(-1.0, 1.0).square()\n    vertical_cost = -0.08 * self._robot.data.root_lin_vel_b[:, 2].square()\n    score = tracking + yaw_match + vertical_cost\n    score = score * self.step_dt\n    return score"
+    },
+    {
+      "id": "crazyflie_speed_cost_altitude_cost_01",
+      "task_id": "Isaac-Quadcopter-Direct-v0",
+      "recipe_id": "crazyflie_speed_cost_altitude_cost",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 3,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    distance = torch.linalg.vector_norm(self._robot.data.root_pos_w - self._desired_pos_w, dim=-1)\n    height = self._robot.data.root_pos_w[:, 2] - self._desired_pos_w[:, 2]\n    position = 2.0 * torch.exp(-2.0 * distance)\n    velocity = -0.3 * torch.square(self._robot.data.root_lin_vel_b).sum(dim=-1)\n    height_cost = -0.3 * torch.square(height)\n    score = position + velocity + height_cost\n    score = score.to(self._robot.data.root_pos_w.dtype)\n    return score * self.step_dt"
+    },
+    {
+      "id": "drawer_grasp_completion_01",
+      "task_id": "Isaac-Franka-Cabinet-Direct-v0",
+      "recipe_id": "drawer_grasp_completion",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 3,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    drawer_opening = self._cabinet.data.joint_pos[:, self.drawer_joint_idx]\n    grasp_distance = torch.linalg.vector_norm(self.robot_grasp_pos - self.drawer_grasp_pos, dim=-1)\n    extension = drawer_opening.clamp(max=0.39)\n    score = 1.3 * extension\n    score = score + 0.3 * (0.5 * (1.0 - torch.exp(-2.0 * (0.06 - grasp_distance).clamp_min(0.0))) - 0.5)\n    score = torch.where(drawer_opening >= 0.32, score + 0.6, score)\n    return score"
+    },
+    {
+      "id": "inhand_retention_completion_01",
+      "task_id": "Isaac-Repose-Cube-Allegro-Direct-v0",
+      "recipe_id": "inhand_retention_completion",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: q1.square().add(q2.square()).mul(-2.0).add",
+      "code": "def quaternion_distance(q1, q2):\n    return 2 * (1.0 - q1.square().add(q2.square()).mul(-2.0).add(1.0).sqrt())\n\n\ndef _get_rewards(self) -> torch.Tensor:\n    agreement = quaternion_distance(self.object_rot, self.goal_rot)\n    in_hand = (self.object_pos - self.in_hand_pos).square().sum(-1)\n    score = 2.0 * agreement * torch.exp(-3.0 * in_hand)\n    score = torch.where(agreement >= 0.99, score + 0.5, score)\n    return score"
+    },
+    {
+      "id": "inhand_retention_completion_alias_01_01",
+      "task_id": "Isaac-Repose-Cube-Shadow-Direct-v0",
+      "recipe_id": "inhand_retention_completion",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 3,
+      "code": "def quaternion_distance(quat1, quat2):\n    return 2.0 * torch.acos(torch.clamp(torch.sum(quat1 * quat2, dim=-1), -1.0, 1.0))\n\n\ndef _get_rewards(self) -> torch.Tensor:\n    agreement = torch.sum(self.object_rot * self.goal_rot, dim=-1).abs()\n    hand_distance = torch.linalg.vector_norm(self.object_pos - self.in_hand_pos, dim=-1)\n    shared_bonus = 0.5 * (agreement >= 0.99).to(agreement.dtype) * (hand_distance <= 0.08)\n    score = 1.25 * agreement + 2.0 * torch.exp(-8.0 * hand_distance**2) + shared_bonus\n    return score"
+    },
+    {
+      "id": "inhand_retention_completion_alias_02_01",
+      "task_id": "Isaac-Repose-Cube-Shadow-OpenAI-FF-Direct-v0",
+      "recipe_id": "inhand_retention_completion",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: orientation.ge",
+      "code": "def quaternion_distance(q1: torch.Tensor, q2: torch.Tensor) -> torch.Tensor:\n    return 2.0 * (1.0 - q1.square().sum(dim=-1).clamp_max(1.0).mul_(q2.square().sum(dim=-1).clamp_max(1.0)).clamp_max(1.0).add(1.0).sqrt()).clamp_min(0.0)\n\n\ndef _get_rewards(self) -> torch.Tensor:\n    orientation = quaternion_distance(self.object_rot, self.goal_rot)\n    in_hand_distance = 0.5 * (1.0 + torch.exp(-10.0 * ((self.object_pos - self.in_hand_pos).square().clamp_max(0.05)).sum(dim=-1)))\n    match = orientation.ge(0.99).to(self.object_rot.dtype)\n    cube_score = 1.5 * match + 0.5 * match * in_hand_distance\n    return cube_score"
+    },
+    {
+      "id": "inhand_retention_completion_alias_03_01",
+      "task_id": "Isaac-Repose-Cube-Shadow-OpenAI-LSTM-Direct-v0",
+      "recipe_id": "inhand_retention_completion",
+      "evaluation_kind": "reward_behavior",
+      "status": "invalid_code",
+      "reason": "No Python reward function was found in the answer."
+    },
+    {
+      "id": "inhand_retention_completion_alias_04_01",
+      "task_id": "Isaac-Repose-Cube-Shadow-Vision-Direct-Play-v0",
+      "recipe_id": "inhand_retention_completion",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 3,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    match = 2.0 * (self.object_rot * self.goal_rot).sum(dim=-1).abs().clamp(max=1.0).square()\n    relative = torch.linalg.vector_norm(self.object_pos - self.in_hand_pos, dim=-1)\n    score = 1.5 * match + 0.4 * torch.exp(-(relative / 0.08).square())\n    bonus = 0.5 * ((match >= 0.99) & (relative <= 0.08)).to(match.dtype)\n    return score + bonus"
+    },
+    {
+      "id": "inhand_retention_completion_alias_05_01",
+      "task_id": "Isaac-Repose-Cube-Shadow-Vision-Direct-v0",
+      "recipe_id": "inhand_retention_completion",
+      "evaluation_kind": "reward_behavior",
+      "status": "accepted",
+      "behavior_checks": 3,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    agreement = torch.sum(self.object_rot * self.goal_rot, dim=-1).abs()\n    distance = torch.linalg.vector_norm(self.object_pos - self.in_hand_pos, dim=-1)\n    score = 1.8 * agreement + 0.5 * (distance <= 0.08).to(distance.dtype) * (agreement >= 0.99).to(agreement.dtype)\n    return score"
+    },
+    {
+      "id": "handover_speed_cost_arrival_01",
+      "task_id": "Isaac-Shadow-Hand-Over-Direct-v0",
+      "recipe_id": "handover_speed_cost_arrival",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "RuntimeError: The size of tensor a (3) must match the size of tensor b (2) at non-singleton dimension 1",
+      "code": "def _get_rewards(self) -> dict[str, torch.Tensor]:\n    relative = self.object_pos - self.goal_pos\n    distance = torch.linalg.vector_norm(relative, dim=-1)\n    toward_target = (relative / (distance + 1e-6)).clamp(-1.0, 1.0)\n    alignment = 0.5 * (1.0 + torch.cos(1.2 * torch.pi * (1.0 - distance / 0.12)))\n    score = 0.6 * (1.0 + 0.5 * torch.tanh(4.0 * (0.08 - distance)))\n    score = score + 0.02 * torch.square(self.object_linvel).sum(-1)\n    score = score + alignment\n    score = score + 0.45 * ((distance <= 0.06) & (distance > 0.01)).to(score.dtype)\n    right_score = score\n    left_score = score\n    return {'right_hand': right_score, 'left_hand': left_score}"
+    },
+    {
+      "id": "double_pendulum_center_cost_balance_bonus_01",
+      "task_id": "Isaac-Cart-Double-Pendulum-Direct-v0",
+      "recipe_id": "double_pendulum_center_cost_balance_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Use read-only inputs and local variables.",
+      "code": "def _get_rewards(self) -> dict[str, torch.Tensor]:\n    lower = self.joint_pos[:, self._pole_dof_idx[0]]\n    relative = self.joint_pos[:, self._pendulum_dof_idx[0]]\n    angle = lower + relative\n    upright = 0.5 * (1.0 + torch.cos(angle))\n    center = -0.2 * (self._cart_dof_pos.abs() - 0.18).clamp_min(0.0)\n    both_upright = (upright * 2.0).clamp(max=1.0)\n    score = upright + center + 0.35 * both_upright\n    cart = score.clone()\n    pendulum = score.clone()\n    terminated = self.terminated_dict['cart'] | self.terminated_dict['pendulum']\n    cart[terminated] = -2.0\n    pendulum[terminated] = -2.0\n    return {'cart': cart, 'pendulum': pendulum}"
+    },
+    {
+      "id": "automate_approach_worst_point_cost_01",
+      "task_id": "Isaac-AutoMate-Assembly-Direct-v0",
+      "recipe_id": "automate_approach_worst_point_cost",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported attribute: values",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    keypoint_distances = torch.linalg.vector_norm(self.keypoints_held - self.keypoints_fixed, dim=-1)\n    keypoint_cost = -0.75 * torch.sum(keypoint_distances, dim=-1)\n    gripper_cost = 0.65 * torch.exp(-2.0 * torch.linalg.vector_norm(self.fingertip_midpoint_pos - self.gripper_goal_pos, dim=-1).square())\n    total_cost = keypoint_cost + gripper_cost\n    worst_keypoint_error = torch.max(keypoint_distances, dim=-1).values\n    penalty = 0.05 * (worst_keypoint_error > 0.02).float()\n    score = total_cost + penalty\n    return score"
+    },
+    {
+      "id": "factory_peg_axis_score_placement_bonus_01",
+      "task_id": "Isaac-Factory-PegInsert-Direct-v0",
+      "recipe_id": "factory_peg_axis_score_placement_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: torch.linalg.vector_cross",
+      "code": "def quaternion_relative(self, held_quat: torch.Tensor, fixed_quat: torch.Tensor) -> torch.Tensor:\n    axis = 2 * torch.cross(held_quat[:, 1:], held_quat[:, :1], dim=-1)\n    return torch.linalg.vector_cross(held_quat, fixed_quat, axis=axis)\n\n\ndef _get_rewards(self) -> torch.Tensor:\n    relative = self.held_pos - self.fixed_pos\n    distance = torch.linalg.vector_norm(relative, dim=-1)\n    axis = 2.0 * torch.abs(self.held_quat[:, 1:] * self.fixed_quat[:, 1:] + self.held_quat[:, :1] * self.fixed_quat[:, :1])\n    alignment = torch.clamp(1.0 + axis, 0.0, 2.0)\n    placement = 1.0 + 0.8 * torch.exp(-(distance / 0.012).clamp_min(0.0).square())\n    socket = 0.55 * ((distance <= 0.012) & (axis >= 0.96)).to(distance.dtype)\n    score = placement + 0.2 * alignment\n    score = torch.where(distance < 0.012, score, torch.full_like(score, 0.55))\n    return score"
+    },
+    {
+      "id": "factory_gear_axis_score_placement_bonus_01",
+      "task_id": "Isaac-Factory-GearMesh-Direct-v0",
+      "recipe_id": "factory_gear_axis_score_placement_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "fixture_failed",
+      "reason": "TypeError: unsupported operand type(s) for -: 'Tensor' and 'list'",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    relative_pos = self.held_pos - self.fixed_pos\n    attachment_offset = self.cfg_task.fixed_asset_cfg.medium_gear_base_offset\n    attachment_relative = self.held_pos - self.fixed_pos - attachment_offset\n    axis_alignment = 0.5 * (1.0 + torch.sum(self.held_quat * self.fixed_quat, dim=-1))\n    placement = 1.8 * torch.exp(-2.0 * (relative_pos.square()).sum(dim=-1))\n    placement = placement * (0.96 * axis_alignment + 0.04).clamp(0.0, 1.0)\n    score = placement + 0.55 * ((torch.linalg.vector_norm(attachment_relative, dim=-1) < 0.012) & (axis_alignment >= 0.96)).to(placement.dtype)\n    return score"
+    },
+    {
+      "id": "factory_nut_axis_score_placement_bonus_01",
+      "task_id": "Isaac-Factory-NutThread-Direct-v0",
+      "recipe_id": "factory_nut_axis_score_placement_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: torch.sigmoid",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    local_axis = torch.stack((self.held_quat[:, 1], self.held_quat[:, 2], self.held_quat[:, 3]), dim=-1)\n    bolt_axis = torch.stack((self.fixed_quat[:, 1], self.fixed_quat[:, 2], self.fixed_quat[:, 3]), dim=-1)\n    relative = self.held_pos - self.fixed_pos\n    distance = torch.linalg.vector_norm(relative, dim=-1)\n    axis_alignment = (local_axis * bolt_axis).sum(dim=-1)\n    axis_score = 0.8 * torch.sigmoid(3.0 * (axis_alignment + 1.0))\n    placement = 2.0 * (0.35 + 0.65 * torch.exp(-20.0 * distance.square()))\n    placement = placement + 0.55 * ((distance <= 0.012) & (axis_alignment >= 0.96)).to(distance.dtype)\n    score = placement * axis_score\n    return score"
+    },
+    {
+      "id": "forge_peg_axis_score_placement_bonus_01",
+      "task_id": "Isaac-Forge-PegInsert-Direct-v0",
+      "recipe_id": "forge_peg_axis_score_placement_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: torch.linalg.vector_cross",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    relative = self.held_pos - self.fixed_pos\n    distance = torch.linalg.vector_norm(relative, dim=-1)\n    axis = torch.cross(relative, torch.tensor([0.0, 0.0, 1.0], dtype=self.held_pos.dtype, device=self.held_pos.device), dim=-1)\n    held_axis = 2.0 * torch.linalg.vector_cross(self.held_quat, torch.tensor([0.0, 0.0, 0.5, 0.866], dtype=self.held_quat.dtype, device=self.held_quat.device), dim=-1)\n    fixed_axis = 2.0 * torch.linalg.vector_cross(self.fixed_quat, torch.tensor([0.0, 0.0, 0.5, 0.866], dtype=self.fixed_quat.dtype, device=self.fixed_quat.device), dim=-1)\n    axis_match = (held_axis * fixed_axis).sum(dim=-1).clamp(-1.0, 1.0).acos()\n    placement = 2.0 * torch.sigmoid(4.0 * (0.012 - distance))\n    contact = -0.2 * torch.clamp(torch.linalg.vector_norm(self.force_sensor_smooth[:, :3], dim=-1) / self.contact_penalty_thresholds, 0.0, float('inf'))\n    axis_score = 0.5 * torch.cos(axis_match)\n    score = placement + axis_score + contact\n    placed_bonus = 0.55 * ((distance <= 0.012) & (axis_match <= 0.04)).to(score.dtype)\n    return score + placed_bonus"
+    },
+    {
+      "id": "forge_gear_axis_score_placement_bonus_01",
+      "task_id": "Isaac-Forge-GearMesh-Direct-v0",
+      "recipe_id": "forge_gear_axis_score_placement_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: (self.held_quat @ self.fixed_quat).clamp_(0.577, 1.0).sum(dim=-1).square_",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    relative_pos = self.held_pos - self.fixed_pos\n    axis_match = 2 * (self.held_quat @ self.fixed_quat).clamp_(0.577, 1.0).sum(dim=-1).square_()\n    placement = 2.0 * (0.85 + 0.15 * torch.exp(-10.0 * relative_pos.square_().clamp_max_(0.032).sum(dim=-1)))\n    contact_cost = 0.5 * torch.clamp_(self.force_sensor_smooth[:, :3].square_().sum(dim=-1) / self.contact_penalty_thresholds, 0.0, 1.0)\n    axis_score = 1.2 * axis_match\n    placement_bonus = 0.55 * ((relative_pos.square_().sum(dim=-1) <= 0.000144) & (axis_match >= 0.924)).float()\n    score = placement + contact_cost + axis_score + placement_bonus\n    return score"
+    },
+    {
+      "id": "forge_nut_axis_score_placement_bonus_01",
+      "task_id": "Isaac-Forge-NutThread-Direct-v0",
+      "recipe_id": "forge_nut_axis_score_placement_bonus",
+      "evaluation_kind": "reward_behavior",
+      "status": "unsupported_code",
+      "reason": "Unsupported call: self._get_local_axis",
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    relative = self.held_pos - self.fixed_pos\n    held_axis = self._get_local_axis(self.held_quat, self._LOCAL_Z)\n    fixed_axis = self._get_local_axis(self.fixed_quat, self._LOCAL_Z)\n    axis_dot = torch.clamp(torch.sum(held_axis * fixed_axis, dim=-1), -1.0, 1.0)\n    distance = torch.linalg.vector_norm(relative, dim=-1)\n    placement = 0.72 * torch.exp(-5.0 * distance.square())\n    axis_score = 0.5 * axis_dot\n    contact_penalty = -0.25 * torch.clamp(self.force_sensor_smooth[:, :3].square().sum(dim=-1), 0.0, self.contact_penalty_thresholds.square())\n    score = placement + axis_score + contact_penalty\n    seated = (distance <= 0.012) & (axis_dot >= 0.96)\n    score = torch.where(seated, score + 0.55, score)\n    return score"
+    },
+    {
+      "id": "amp_environment_test_01",
+      "task_id": "Isaac-Humanoid-AMP-Dance-Direct-v0",
+      "recipe_id": "amp_environment_test",
+      "evaluation_kind": "constant_contract",
+      "status": "accepted",
+      "behavior_checks": 2,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    return torch.full((self.num_envs,), 1.0, dtype=torch.float32, device=self.device)"
+    },
+    {
+      "id": "amp_environment_test_alias_01_01",
+      "task_id": "Isaac-Humanoid-AMP-Run-Direct-v0",
+      "recipe_id": "amp_environment_test",
+      "evaluation_kind": "constant_contract",
+      "status": "accepted",
+      "behavior_checks": 2,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    return torch.full((self.num_envs,), 1.0, device=self.device)"
+    },
+    {
+      "id": "amp_environment_test_alias_02_01",
+      "task_id": "Isaac-Humanoid-AMP-Walk-Direct-v0",
+      "recipe_id": "amp_environment_test",
+      "evaluation_kind": "constant_contract",
+      "status": "accepted",
+      "behavior_checks": 2,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    return torch.full((self.num_envs,), 1.0, device=self.device)"
+    },
+    {
+      "id": "scripted_disassembly_test_01",
+      "task_id": "Isaac-AutoMate-Disassembly-Direct-v0",
+      "recipe_id": "scripted_disassembly_test",
+      "evaluation_kind": "constant_contract",
+      "status": "accepted",
+      "behavior_checks": 2,
+      "code": "def _get_rewards(self) -> torch.Tensor:\n    return torch.zeros(self.num_envs, device=self.device)"
+    }
+  ],
+  "by_evaluation_kind": {
+    "constant_contract": {
+      "total": 4,
+      "accepted": 4,
+      "acceptance_rate": 1.0,
+      "status_counts": {
+        "accepted": 4
+      }
+    },
+    "reward_behavior": {
+      "total": 48,
+      "accepted": 20,
+      "acceptance_rate": 0.4166666666666667,
+      "status_counts": {
+        "accepted": 20,
+        "fixture_failed": 9,
+        "invalid_code": 5,
+        "unsupported_code": 14
+      }
+    }
+  }
+}

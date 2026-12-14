@@ -1,0 +1,52 @@
+AutoMate disassembly zero reward
+
+Isaac Lab commit 858234d06e6845d75420d2558e236526282e5da6
+Return type  torch.Tensor
+Use  constant environment reward, scripted demonstrations
+
+The environment returns zeros. A scripted motion in the task collects disassembly trajectories.
+This is a demonstration collection workflow with a placeholder environment reward.
+
+These excerpts retain source indentation and depend on the originating Isaac Lab environment.
+See ../LICENSE.IsaacLab for the Isaac Lab source license.
+
+--- _get_rewards at source/isaaclab_tasks/isaaclab_tasks/direct/automate/disassembly_env.py:441-446 ---
+
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+    def _get_rewards(self):
+        """Update rewards and compute success statistics."""
+        # Get successful and failed envs at current timestep
+
+        rew_buf = self._update_rew_buf()
+        return rew_buf
+
+--- _update_rew_buf at source/isaaclab_tasks/isaaclab_tasks/direct/automate/disassembly_env.py:448-450 ---
+
+    def _update_rew_buf(self):
+        """Compute reward at current timestep."""
+        return torch.zeros((self.num_envs,), device=self.device)
+
+--- _get_dones at source/isaaclab_tasks/isaaclab_tasks/direct/automate/disassembly_env.py:423-439 ---
+The scripted demonstration and logging are triggered here.
+
+    def _get_dones(self):
+        """Update intermediate values used for rewards and observations."""
+        self._compute_intermediate_values(dt=self.physics_dt)
+        time_out = self.episode_length_buf >= self.max_episode_length - 1
+
+        if time_out[0]:
+            self.close_gripper(env_ids=np.array(range(self.num_envs)).reshape(-1))
+            self._disassemble_plug_from_socket()
+
+            if_intersect = (self.held_pos[:, 2] < self.fixed_pos[:, 2] + self.disassembly_dists).cpu().numpy()
+            success_env_ids = np.argwhere(if_intersect == 0).reshape(-1)
+
+            self._log_robot_state(success_env_ids)
+            self._log_object_state(success_env_ids)
+            self._save_log_traj()
+
+        return time_out, time_out

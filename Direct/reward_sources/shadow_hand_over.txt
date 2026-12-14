@@ -1,0 +1,31 @@
+Shadow Hand handover
+
+Isaac Lab commit 858234d06e6845d75420d2558e236526282e5da6
+Return type  dict[str, torch.Tensor]
+Use  per-agent reward
+
+Two hands receive the same exponentially shaped object-to-goal distance reward.
+The dictionary keys are right_hand and left_hand. The hook also logs reward and distance; object height termination is handled separately.
+
+These excerpts retain source indentation and depend on the originating Isaac Lab environment.
+See ../LICENSE.IsaacLab for the Isaac Lab source license.
+
+--- _get_rewards at source/isaaclab_tasks/isaaclab_tasks/direct/shadow_hand_over/shadow_hand_over_env.py:278-289 ---
+
+# Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+    def _get_rewards(self) -> dict[str, torch.Tensor]:
+        # compute reward
+        goal_dist = torch.norm(self.object_pos - self.goal_pos, p=2, dim=-1)
+        rew_dist = 2 * torch.exp(-self.cfg.dist_reward_scale * goal_dist)
+
+        # log reward components
+        if "log" not in self.extras:
+            self.extras["log"] = dict()
+        self.extras["log"]["dist_reward"] = rew_dist.mean()
+        self.extras["log"]["dist_goal"] = goal_dist.mean()
+
+        return {"right_hand": rew_dist, "left_hand": rew_dist}
